@@ -1,0 +1,17 @@
+DRC violations: slot_18.lyrdb (official GF180MCU KLayout deck, 767 rules checked)
+
+Geometry violations: 0
+Whole-die density entries: 4 (met by the harness's chip-level fill)
+
+rule     type      cell           location / description
+M1.4     density   slot_18        (0.24, 2.00) - (1274.50, 403.94) um
+                                 M1.4 : Metal1 coverage over the entire die shall be >30% (Refer to section 13.0 for Dummy Metal fill guidelines. Customer needs to ensure enough dummy metal to satisfy Metal1 coverage) : 30%
+M2.4     density   slot_18        (0.24, 2.00) - (1274.50, 403.94) um
+                                 M2.4 : Metal2 coverage over the entire die shall be >30% (Refer to section 13.0 for Dummy Metal fill guidelines. Customer needs to ensure enough dummy metal to satisfy Metal2 coverage) : 30%
+M3.4     density   slot_18        (0.24, 2.00) - (1274.50, 403.94) um
+                                 M3.4 : metal3 coverage over the entire die shall be >30% (Refer to section 13.0 for Dummy Metal fill guidelines. Customer needs to ensure enough dummy metal to satisfy metal3 coverage) : 30%
+M4.4     density   slot_18        (0.24, 2.00) - (1274.50, 403.94) um
+                                 M4.4 : metal4 coverage over the entire die shall be >30% (Refer to section 13.0 for Dummy Metal fill guidelines. Customer needs to ensure enough dummy metal to satisfy metal4 coverage) : 30%
+
+Every other rule: 0 violations.
+RESULT: DRC clean (density entries only)

@@ -1,0 +1,332 @@
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Circuit 1 cell nfet_06v0 and Circuit 2 cell nfet_06v0 are black boxes.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_06v0 and nfet_06v0 are equivalent.
+
+Circuit 1 cell nfet_05v0 and Circuit 2 cell nfet_05v0 are black boxes.
+Warning: Equate pins:  cell nfet_05v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_05v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_05v0                       |Circuit 2: nfet_05v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_05v0 and nfet_05v0 are equivalent.
+
+Circuit 1 cell ppolyf_u_1k_6p0 and Circuit 2 cell ppolyf_u_1k_6p0 are black boxes.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u_1k_6p0                 |Circuit 2: ppolyf_u_1k_6p0                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u_1k_6p0 and ppolyf_u_1k_6p0 are equivalent.
+
+Circuit 1 cell cap_mim_2f0_m4m5_noshield and Circuit 2 cell cap_mim_2f0fF are black boxes.
+Warning: Equate pins:  cell cap_mim_2f0_m4m5_noshield is a placeholder, treated as a black box.
+Warning: Equate pins:  cell cap_mim_2f0fF is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: cap_mim_2f0_m4m5_noshield       |Circuit 2: cap_mim_2f0fF                   
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cap_mim_2f0_m4m5_noshield and cap_mim_2f0fF are equivalent.
+Flattening unmatched subcell ldo in circuit slot_18 (1)(1 instance)
+Flattening unmatched subcell ldo_levelshift in circuit slot_18 (1)(1 instance)
+
+Cell slot_18 (0) disconnected node: vdd_3v3
+Cell slot_18 (0) disconnected node: vss_3v3
+Cell slot_18 (0) disconnected node: dig_out[0]
+Cell slot_18 (0) disconnected node: dig_out[1]
+Cell slot_18 (0) disconnected node: dig_out[2]
+Cell slot_18 (0) disconnected node: dig_out[3]
+Cell slot_18 (0) disconnected node: dig_out[4]
+Cell slot_18 (0) disconnected node: dig_out[5]
+Cell slot_18 (0) disconnected node: dig_out[6]
+Cell slot_18 (0) disconnected node: dig_out[7]
+Cell slot_18 (0) disconnected node: dig_out[8]
+Cell slot_18 (0) disconnected node: dig_out[9]
+Cell slot_18 (0) disconnected node: dig_out[10]
+Cell slot_18 (0) disconnected node: dig_out[11]
+Cell slot_18 (0) disconnected node: dig_in[0]
+Cell slot_18 (0) disconnected node: dig_in[1]
+Cell slot_18 (0) disconnected node: dig_in[2]
+Cell slot_18 (0) disconnected node: dig_in[3]
+Cell slot_18 (0) disconnected node: dig_in[4]
+Cell slot_18 (0) disconnected node: dig_in[5]
+Cell slot_18 (0) disconnected node: dig_in[6]
+Cell slot_18 (0) disconnected node: dig_in[7]
+Cell slot_18 (0) disconnected node: dig_in[8]
+Cell slot_18 (0) disconnected node: dig_in[9]
+Cell slot_18 (0) disconnected node: dig_in[10]
+Cell slot_18 (0) disconnected node: dig_in[11]
+Cell slot_18 (0) disconnected node: dig_in[12]
+Cell slot_18 (0) disconnected node: dig_in[13]
+Cell slot_18 (0) disconnected node: dig_in[14]
+Cell slot_18 (0) disconnected node: dig_in[15]
+Cell slot_18 (0) disconnected node: dig_in[16]
+Cell slot_18 (0) disconnected node: dig_in[17]
+Cell slot_18 (0) disconnected node: dig_in[18]
+Cell slot_18 (0) disconnected node: dig_in[19]
+Cell slot_18 (0) disconnected node: dig_in[20]
+Cell slot_18 (0) disconnected node: dig_in[21]
+Cell slot_18 (0) disconnected node: dig_in[22]
+Cell slot_18 (0) disconnected node: dig_in[23]
+Cell slot_18 (0) disconnected node: reset
+Cell slot_18 (0) disconnected node: clk
+Cell slot_18 (0) disconnected node: ibias0
+Cell slot_18 (0) disconnected node: ibias1
+Cell slot_18 (0) disconnected node: analog_bus3
+Cell slot_18 (0) disconnected node: analog_bus2
+Cell slot_18 (0) disconnected node: analog_bus1
+Cell slot_18 (1) disconnected node: vdd_3v3
+Cell slot_18 (1) disconnected node: vss_3v3
+Cell slot_18 (1) disconnected node: dig_out[0]
+Cell slot_18 (1) disconnected node: dig_out[1]
+Cell slot_18 (1) disconnected node: dig_out[2]
+Cell slot_18 (1) disconnected node: dig_out[3]
+Cell slot_18 (1) disconnected node: dig_out[4]
+Cell slot_18 (1) disconnected node: dig_out[5]
+Cell slot_18 (1) disconnected node: dig_out[6]
+Cell slot_18 (1) disconnected node: dig_out[7]
+Cell slot_18 (1) disconnected node: dig_out[8]
+Cell slot_18 (1) disconnected node: dig_out[9]
+Cell slot_18 (1) disconnected node: dig_out[10]
+Cell slot_18 (1) disconnected node: dig_out[11]
+Cell slot_18 (1) disconnected node: dig_in[0]
+Cell slot_18 (1) disconnected node: dig_in[1]
+Cell slot_18 (1) disconnected node: dig_in[2]
+Cell slot_18 (1) disconnected node: dig_in[3]
+Cell slot_18 (1) disconnected node: dig_in[4]
+Cell slot_18 (1) disconnected node: dig_in[5]
+Cell slot_18 (1) disconnected node: dig_in[6]
+Cell slot_18 (1) disconnected node: dig_in[7]
+Cell slot_18 (1) disconnected node: dig_in[8]
+Cell slot_18 (1) disconnected node: dig_in[9]
+Cell slot_18 (1) disconnected node: dig_in[10]
+Cell slot_18 (1) disconnected node: dig_in[11]
+Cell slot_18 (1) disconnected node: dig_in[12]
+Cell slot_18 (1) disconnected node: dig_in[13]
+Cell slot_18 (1) disconnected node: dig_in[14]
+Cell slot_18 (1) disconnected node: dig_in[15]
+Cell slot_18 (1) disconnected node: dig_in[16]
+Cell slot_18 (1) disconnected node: dig_in[17]
+Cell slot_18 (1) disconnected node: dig_in[18]
+Cell slot_18 (1) disconnected node: dig_in[19]
+Cell slot_18 (1) disconnected node: dig_in[20]
+Cell slot_18 (1) disconnected node: dig_in[21]
+Cell slot_18 (1) disconnected node: dig_in[22]
+Cell slot_18 (1) disconnected node: dig_in[23]
+Cell slot_18 (1) disconnected node: reset
+Cell slot_18 (1) disconnected node: clk
+Cell slot_18 (1) disconnected node: ibias0
+Cell slot_18 (1) disconnected node: ibias1
+Cell slot_18 (1) disconnected node: analog_bus3
+Cell slot_18 (1) disconnected node: analog_bus2
+Cell slot_18 (1) disconnected node: analog_bus1
+Class slot_18 (0):  Merged 1044 parallel devices.
+Class slot_18 (0):  Merged 9 series devices.
+Class slot_18 (1):  Merged 807 parallel devices.
+Cell slot_18 (0) disconnected node: vdd_3v3
+Cell slot_18 (0) disconnected node: vss_3v3
+Cell slot_18 (0) disconnected node: dig_out[0]
+Cell slot_18 (0) disconnected node: dig_out[1]
+Cell slot_18 (0) disconnected node: dig_out[2]
+Cell slot_18 (0) disconnected node: dig_out[3]
+Cell slot_18 (0) disconnected node: dig_out[4]
+Cell slot_18 (0) disconnected node: dig_out[5]
+Cell slot_18 (0) disconnected node: dig_out[6]
+Cell slot_18 (0) disconnected node: dig_out[7]
+Cell slot_18 (0) disconnected node: dig_out[8]
+Cell slot_18 (0) disconnected node: dig_out[9]
+Cell slot_18 (0) disconnected node: dig_out[10]
+Cell slot_18 (0) disconnected node: dig_out[11]
+Cell slot_18 (0) disconnected node: dig_in[0]
+Cell slot_18 (0) disconnected node: dig_in[1]
+Cell slot_18 (0) disconnected node: dig_in[2]
+Cell slot_18 (0) disconnected node: dig_in[3]
+Cell slot_18 (0) disconnected node: dig_in[4]
+Cell slot_18 (0) disconnected node: dig_in[5]
+Cell slot_18 (0) disconnected node: dig_in[6]
+Cell slot_18 (0) disconnected node: dig_in[7]
+Cell slot_18 (0) disconnected node: dig_in[8]
+Cell slot_18 (0) disconnected node: dig_in[9]
+Cell slot_18 (0) disconnected node: dig_in[10]
+Cell slot_18 (0) disconnected node: dig_in[11]
+Cell slot_18 (0) disconnected node: dig_in[12]
+Cell slot_18 (0) disconnected node: dig_in[13]
+Cell slot_18 (0) disconnected node: dig_in[14]
+Cell slot_18 (0) disconnected node: dig_in[15]
+Cell slot_18 (0) disconnected node: dig_in[16]
+Cell slot_18 (0) disconnected node: dig_in[17]
+Cell slot_18 (0) disconnected node: dig_in[18]
+Cell slot_18 (0) disconnected node: dig_in[19]
+Cell slot_18 (0) disconnected node: dig_in[20]
+Cell slot_18 (0) disconnected node: dig_in[21]
+Cell slot_18 (0) disconnected node: dig_in[22]
+Cell slot_18 (0) disconnected node: dig_in[23]
+Cell slot_18 (0) disconnected node: reset
+Cell slot_18 (0) disconnected node: clk
+Cell slot_18 (0) disconnected node: ibias0
+Cell slot_18 (0) disconnected node: ibias1
+Cell slot_18 (0) disconnected node: analog_bus3
+Cell slot_18 (0) disconnected node: analog_bus2
+Cell slot_18 (0) disconnected node: analog_bus1
+Cell slot_18 (1) disconnected node: vdd_3v3
+Cell slot_18 (1) disconnected node: vss_3v3
+Cell slot_18 (1) disconnected node: dig_out[0]
+Cell slot_18 (1) disconnected node: dig_out[1]
+Cell slot_18 (1) disconnected node: dig_out[2]
+Cell slot_18 (1) disconnected node: dig_out[3]
+Cell slot_18 (1) disconnected node: dig_out[4]
+Cell slot_18 (1) disconnected node: dig_out[5]
+Cell slot_18 (1) disconnected node: dig_out[6]
+Cell slot_18 (1) disconnected node: dig_out[7]
+Cell slot_18 (1) disconnected node: dig_out[8]
+Cell slot_18 (1) disconnected node: dig_out[9]
+Cell slot_18 (1) disconnected node: dig_out[10]
+Cell slot_18 (1) disconnected node: dig_out[11]
+Cell slot_18 (1) disconnected node: dig_in[0]
+Cell slot_18 (1) disconnected node: dig_in[1]
+Cell slot_18 (1) disconnected node: dig_in[2]
+Cell slot_18 (1) disconnected node: dig_in[3]
+Cell slot_18 (1) disconnected node: dig_in[4]
+Cell slot_18 (1) disconnected node: dig_in[5]
+Cell slot_18 (1) disconnected node: dig_in[6]
+Cell slot_18 (1) disconnected node: dig_in[7]
+Cell slot_18 (1) disconnected node: dig_in[8]
+Cell slot_18 (1) disconnected node: dig_in[9]
+Cell slot_18 (1) disconnected node: dig_in[10]
+Cell slot_18 (1) disconnected node: dig_in[11]
+Cell slot_18 (1) disconnected node: dig_in[12]
+Cell slot_18 (1) disconnected node: dig_in[13]
+Cell slot_18 (1) disconnected node: dig_in[14]
+Cell slot_18 (1) disconnected node: dig_in[15]
+Cell slot_18 (1) disconnected node: dig_in[16]
+Cell slot_18 (1) disconnected node: dig_in[17]
+Cell slot_18 (1) disconnected node: dig_in[18]
+Cell slot_18 (1) disconnected node: dig_in[19]
+Cell slot_18 (1) disconnected node: dig_in[20]
+Cell slot_18 (1) disconnected node: dig_in[21]
+Cell slot_18 (1) disconnected node: dig_in[22]
+Cell slot_18 (1) disconnected node: dig_in[23]
+Cell slot_18 (1) disconnected node: reset
+Cell slot_18 (1) disconnected node: clk
+Cell slot_18 (1) disconnected node: ibias0
+Cell slot_18 (1) disconnected node: ibias1
+Cell slot_18 (1) disconnected node: analog_bus3
+Cell slot_18 (1) disconnected node: analog_bus2
+Cell slot_18 (1) disconnected node: analog_bus1
+Subcircuit summary:
+Circuit 1: slot_18                         |Circuit 2: slot_18                         
+-------------------------------------------|-------------------------------------------
+nfet_06v0 (817->4)                         |nfet_06v0 (811->4)                         
+nfet_05v0 (20->11)                         |nfet_05v0 (11)                             
+pfet_06v0 (231->9)                         |pfet_06v0 (15->9)                          
+ppolyf_u_1k_6p0 (13->4)                    |ppolyf_u_1k_6p0 (4)                        
+cap_mim_2f0_m4m5_noshield (1)              |cap_mim_2f0fF (1)                          
+Number of devices: 29                      |Number of devices: 29                      
+Number of nets: 18                         |Number of nets: 18                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: slot_18                         |Circuit 2: slot_18                         
+-------------------------------------------|-------------------------------------------
+vbias                                      |vbias                                      
+enable                                     |enable                                     
+s18_an[1]                                  |s18_an[1]                                  
+s18_an[0]                                  |s18_an[0]                                  
+analog_bus0                                |analog_bus0                                
+vdd_5v0                                    |vdd_5v0                                    
+vss_5v0                                    |vss_5v0                                    
+vdd_3v3                                    |vdd_3v3                                    
+vss_3v3                                    |vss_3v3                                    
+dig_out[0]                                 |dig_out[0]                                 
+dig_out[1]                                 |dig_out[1]                                 
+dig_out[2]                                 |dig_out[2]                                 
+dig_out[3]                                 |dig_out[3]                                 
+dig_out[4]                                 |dig_out[4]                                 
+dig_out[5]                                 |dig_out[5]                                 
+dig_out[6]                                 |dig_out[6]                                 
+dig_out[7]                                 |dig_out[7]                                 
+dig_out[8]                                 |dig_out[8]                                 
+dig_out[9]                                 |dig_out[9]                                 
+dig_out[10]                                |dig_out[10]                                
+dig_out[11]                                |dig_out[11]                                
+dig_in[0]                                  |dig_in[0]                                  
+dig_in[1]                                  |dig_in[1]                                  
+dig_in[2]                                  |dig_in[2]                                  
+dig_in[3]                                  |dig_in[3]                                  
+dig_in[4]                                  |dig_in[4]                                  
+dig_in[5]                                  |dig_in[5]                                  
+dig_in[6]                                  |dig_in[6]                                  
+dig_in[7]                                  |dig_in[7]                                  
+dig_in[8]                                  |dig_in[8]                                  
+dig_in[9]                                  |dig_in[9]                                  
+dig_in[10]                                 |dig_in[10]                                 
+dig_in[11]                                 |dig_in[11]                                 
+dig_in[12]                                 |dig_in[12]                                 
+dig_in[13]                                 |dig_in[13]                                 
+dig_in[14]                                 |dig_in[14]                                 
+dig_in[15]                                 |dig_in[15]                                 
+dig_in[16]                                 |dig_in[16]                                 
+dig_in[17]                                 |dig_in[17]                                 
+dig_in[18]                                 |dig_in[18]                                 
+dig_in[19]                                 |dig_in[19]                                 
+dig_in[20]                                 |dig_in[20]                                 
+dig_in[21]                                 |dig_in[21]                                 
+dig_in[22]                                 |dig_in[22]                                 
+dig_in[23]                                 |dig_in[23]                                 
+reset                                      |reset                                      
+clk                                        |clk                                        
+ibias0                                     |ibias0                                     
+ibias1                                     |ibias1                                     
+analog_bus3                                |analog_bus3                                
+analog_bus2                                |analog_bus2                                
+analog_bus1                                |analog_bus1                                
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes slot_18 and slot_18 are equivalent.
+
+Final result: Circuits match uniquely.
+.
