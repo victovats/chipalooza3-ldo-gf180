@@ -230,7 +230,7 @@ def route():
     P.v("metal4", vr_x, 155.3, 162.5)                              # input-pair gates while metal3 is
     P.via(3, 4, vr_x, 162.5)                                       # etched (antenna rule ANT.16)
     P.v("metal3", vr_x, 162.5, Y_VREF)
-    P.h("metal3", Y_VREF, vr_x, edge, w=0.5)
+    P.h("metal3", Y_VREF, vr_x, edge - 0.25, w=0.5)
     # FB_BUF / EAOUT_BUF: block metal4 stubs (right edge) -> metal2 risers -> tracks
     for net, y_stub, y_trk in (("FB_BUF", 62.82, Y_FB), ("EAOUT_BUF", 62.12, Y_EA)):
         xr = X_LANE[net]
@@ -238,7 +238,7 @@ def route():
         P.via(2, 4, xr, y_stub)
         P.v("metal2", xr, y_stub, y_trk)
         P.via(2, 3, xr, y_trk)
-    P.h("metal3", Y_EA, X_LANE["EAOUT_BUF"], edge, w=0.5)
+    P.h("metal3", Y_EA, X_LANE["EAOUT_BUF"], edge - 0.25, w=0.5)
     # FB_BUF goes left along the channel and up the left edge into s18_an[0]
     an0 = PIN["s18_an[0]"]["box"]
     P.h("metal3", Y_FB, 6.0, X_LANE["FB_BUF"], w=0.5)
