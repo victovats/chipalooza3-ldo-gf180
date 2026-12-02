@@ -1,11 +1,11 @@
 magic
 tech gf180mcuD
 magscale 1 10
-timestamp 1796237192
+timestamp 1796242605
 << checkpaint >>
 rect 800 82100 250010 82472
-rect 250200 82100 256850 82789
-rect 800 60603 256850 82100
+rect 800 81790 254400 82100
+rect 800 60603 256850 81790
 rect -1952 48229 256850 60603
 rect -1952 47739 254400 48229
 rect -850 44400 254400 47739
@@ -1731,8 +1731,7 @@ rect 225005 1200 225405 4900
 rect 232915 1200 233315 4900
 rect 240825 1200 241225 4900
 << metal5 >>
-rect 252200 80100 254850 80789
-rect 2800 79900 254850 80100
+rect 2800 79900 252400 80100
 rect 2800 74700 2875 79900
 rect 3275 74700 10785 79900
 rect 11185 74700 18695 79900
@@ -1764,7 +1763,8 @@ rect 208935 74700 216445 79900
 rect 216845 74700 224355 79900
 rect 224755 74700 232265 79900
 rect 232665 74700 240175 79900
-rect 240575 74700 254850 79900
+rect 240575 79790 252400 79900
+rect 240575 74700 254850 79790
 rect 2800 74500 254850 74700
 rect 252200 73790 254850 74500
 rect 2800 70497 254850 70597
@@ -2136,7 +2136,7 @@ rect 600 27715 3002 28915
 rect 600 24200 2600 27715
 rect 600 20800 800 24200
 rect 2400 20800 2600 24200
-rect 254388 22681 254850 29604
+rect 254388 22681 254850 28681
 rect 600 16800 2600 20800
 rect 2902 5000 6902 6600
 rect 7502 5000 11502 6600
@@ -2178,121 +2178,121 @@ rect 254388 1775 254850 19242
 rect 2800 400 252400 1200
 use slot18_decap  dcap_hi mag
 array 0 30 7910 0 3 9418
-timestamp 1796237191
+timestamp 1796242605
 transform 1 0 6755 0 1 47509
 box -3955 -4709 3955 4709
 use slot18_decap  dcap_lo
 array 0 25 7910 0 2 9418
-timestamp 1796237191
+timestamp 1796242605
 transform 1 0 46955 0 1 5709
 box -3955 -4709 3955 4709
 use ldo_v2  ldo
-timestamp 1794232509
+timestamp 1796241597
 transform -1 0 39780 0 1 8000
-box 162 -1678 36978 22593
+box 162 -1678 36978 22595
 << labels >>
-rlabel metal3 48 15739 848 24603 0 s18_an[1]
-port 1 nsew
 rlabel metal3 48 49739 848 58603 0 s18_an[0]
+port 1 nsew
+rlabel metal3 48 15739 848 24603 0 s18_an[1]
 port 2 nsew
-rlabel metal5 254384 73790 254850 80789 0 vss_5v0
-port 3 nsew
-rlabel metal5 254388 1775 254850 19242 0 vdd_3v3
-port 4 nsew
-rlabel metal5 254388 22681 254850 29604 0 vss_3v3
-port 5 nsew
-rlabel metal3 254388 30072 254850 30130 0 dig_out[0]
-port 6 nsew
-rlabel metal3 254388 30187 254850 30246 0 dig_out[1]
-port 7 nsew
-rlabel metal3 254388 30303 254850 30361 0 dig_out[2]
-port 8 nsew
-rlabel metal3 254388 30418 254850 30477 0 dig_out[3]
-port 9 nsew
-rlabel metal3 254388 30534 254850 30593 0 dig_out[4]
-port 10 nsew
-rlabel metal3 254388 30649 254850 30708 0 dig_out[5]
-port 11 nsew
-rlabel metal3 254388 30765 254850 30824 0 dig_out[6]
-port 12 nsew
-rlabel metal3 254388 30880 254850 30939 0 dig_out[7]
-port 13 nsew
-rlabel metal3 254388 30996 254850 31055 0 dig_out[8]
-port 14 nsew
-rlabel metal3 254388 31111 254850 31170 0 dig_out[9]
-port 15 nsew
-rlabel metal3 254388 31227 254850 31286 0 dig_out[10]
-port 16 nsew
-rlabel metal3 254388 31343 254850 31401 0 dig_out[11]
-port 17 nsew
-rlabel metal3 254388 31647 254850 31706 0 dig_in[0]
-port 18 nsew
-rlabel metal3 254388 31763 254850 31821 0 dig_in[1]
-port 19 nsew
-rlabel metal3 254388 31878 254850 31937 0 dig_in[2]
-port 20 nsew
-rlabel metal3 254388 31994 254850 32053 0 dig_in[3]
-port 21 nsew
-rlabel metal3 254388 32109 254850 32168 0 dig_in[4]
-port 22 nsew
-rlabel metal3 254388 32225 254850 32284 0 dig_in[5]
-port 23 nsew
-rlabel metal3 254388 32340 254850 32399 0 dig_in[6]
-port 24 nsew
-rlabel metal3 254388 32456 254850 32515 0 dig_in[7]
-port 25 nsew
-rlabel metal3 254388 32571 254850 32630 0 dig_in[8]
-port 26 nsew
-rlabel metal3 254388 32687 254850 32746 0 dig_in[9]
-port 27 nsew
-rlabel metal3 254388 32803 254850 32861 0 dig_in[10]
-port 28 nsew
-rlabel metal3 254388 32918 254850 32977 0 dig_in[11]
-port 29 nsew
-rlabel metal3 254388 33034 254850 33092 0 dig_in[12]
-port 30 nsew
-rlabel metal3 254388 33149 254850 33208 0 dig_in[13]
-port 31 nsew
-rlabel metal3 254388 33265 254850 33323 0 dig_in[14]
-port 32 nsew
-rlabel metal3 254388 33380 254850 33439 0 dig_in[15]
-port 33 nsew
-rlabel metal3 254388 33496 254850 33555 0 dig_in[16]
-port 34 nsew
-rlabel metal3 254388 33611 254850 33670 0 dig_in[17]
-port 35 nsew
-rlabel metal3 254388 33727 254850 33786 0 dig_in[18]
-port 36 nsew
-rlabel metal3 254388 33842 254850 33901 0 dig_in[19]
-port 37 nsew
-rlabel metal3 254388 33958 254850 34017 0 dig_in[20]
-port 38 nsew
-rlabel metal3 254388 34073 254850 34132 0 dig_in[21]
-port 39 nsew
-rlabel metal3 254388 34189 254850 34248 0 dig_in[22]
-port 40 nsew
-rlabel metal3 254388 34305 254850 34363 0 dig_in[23]
-port 41 nsew
-rlabel metal3 254388 34420 254850 34479 0 reset
-port 42 nsew
-rlabel metal3 254388 34544 254850 34600 0 enable
-port 43 nsew
-rlabel metal3 254388 34659 254850 34715 0 clk
-port 44 nsew
-rlabel metal3 254388 35414 254850 35876 0 vbias
-port 45 nsew
-rlabel metal3 254388 36093 254850 36554 0 ibias0
-port 46 nsew
-rlabel metal3 254388 36771 254850 37233 0 ibias1
-port 47 nsew
 rlabel metal3 254388 38694 254850 39155 0 analog_bus3
-port 48 nsew
+port 3 nsew
 rlabel metal3 254388 39372 254850 39834 0 analog_bus2
-port 49 nsew
+port 4 nsew
 rlabel metal3 254388 40051 254850 40512 0 analog_bus1
-port 50 nsew
+port 5 nsew
 rlabel metal3 254388 40729 254850 41191 0 analog_bus0
-port 51 nsew
+port 6 nsew
+rlabel metal3 254388 35414 254850 35876 0 vbias
+port 7 nsew
+rlabel metal3 254388 36093 254850 36554 0 ibias0
+port 8 nsew
+rlabel metal3 254388 36771 254850 37233 0 ibias1
+port 9 nsew
+rlabel metal3 254388 30072 254850 30130 0 dig_out[0]
+port 10 nsew
+rlabel metal3 254388 30187 254850 30246 0 dig_out[1]
+port 11 nsew
+rlabel metal3 254388 30303 254850 30361 0 dig_out[2]
+port 12 nsew
+rlabel metal3 254388 30418 254850 30477 0 dig_out[3]
+port 13 nsew
+rlabel metal3 254388 30534 254850 30593 0 dig_out[4]
+port 14 nsew
+rlabel metal3 254388 30649 254850 30708 0 dig_out[5]
+port 15 nsew
+rlabel metal3 254388 30765 254850 30824 0 dig_out[6]
+port 16 nsew
+rlabel metal3 254388 30880 254850 30939 0 dig_out[7]
+port 17 nsew
+rlabel metal3 254388 30996 254850 31055 0 dig_out[8]
+port 18 nsew
+rlabel metal3 254388 31111 254850 31170 0 dig_out[9]
+port 19 nsew
+rlabel metal3 254388 31227 254850 31286 0 dig_out[10]
+port 20 nsew
+rlabel metal3 254388 31343 254850 31401 0 dig_out[11]
+port 21 nsew
+rlabel metal3 254388 31647 254850 31706 0 dig_in[0]
+port 22 nsew
+rlabel metal3 254388 31763 254850 31821 0 dig_in[1]
+port 23 nsew
+rlabel metal3 254388 31878 254850 31937 0 dig_in[2]
+port 24 nsew
+rlabel metal3 254388 31994 254850 32053 0 dig_in[3]
+port 25 nsew
+rlabel metal3 254388 32109 254850 32168 0 dig_in[4]
+port 26 nsew
+rlabel metal3 254388 32225 254850 32284 0 dig_in[5]
+port 27 nsew
+rlabel metal3 254388 32340 254850 32399 0 dig_in[6]
+port 28 nsew
+rlabel metal3 254388 32456 254850 32515 0 dig_in[7]
+port 29 nsew
+rlabel metal3 254388 32571 254850 32630 0 dig_in[8]
+port 30 nsew
+rlabel metal3 254388 32687 254850 32746 0 dig_in[9]
+port 31 nsew
+rlabel metal3 254388 32803 254850 32861 0 dig_in[10]
+port 32 nsew
+rlabel metal3 254388 32918 254850 32977 0 dig_in[11]
+port 33 nsew
+rlabel metal3 254388 33034 254850 33092 0 dig_in[12]
+port 34 nsew
+rlabel metal3 254388 33149 254850 33208 0 dig_in[13]
+port 35 nsew
+rlabel metal3 254388 33265 254850 33323 0 dig_in[14]
+port 36 nsew
+rlabel metal3 254388 33380 254850 33439 0 dig_in[15]
+port 37 nsew
+rlabel metal3 254388 33496 254850 33555 0 dig_in[16]
+port 38 nsew
+rlabel metal3 254388 33611 254850 33670 0 dig_in[17]
+port 39 nsew
+rlabel metal3 254388 33727 254850 33786 0 dig_in[18]
+port 40 nsew
+rlabel metal3 254388 33842 254850 33901 0 dig_in[19]
+port 41 nsew
+rlabel metal3 254388 33958 254850 34017 0 dig_in[20]
+port 42 nsew
+rlabel metal3 254388 34073 254850 34132 0 dig_in[21]
+port 43 nsew
+rlabel metal3 254388 34189 254850 34248 0 dig_in[22]
+port 44 nsew
+rlabel metal3 254388 34305 254850 34363 0 dig_in[23]
+port 45 nsew
+rlabel metal3 254388 34420 254850 34479 0 reset
+port 46 nsew
+rlabel metal3 254388 34544 254850 34600 0 enable
+port 47 nsew
+rlabel metal3 254388 34659 254850 34715 0 clk
+port 48 nsew
+rlabel metal5 254388 1775 254850 19242 0 vdd_3v3
+port 49 nsew
+rlabel metal5 254384 73790 254850 79790 0 vss_5v0
+port 50 nsew
 rlabel metal5 254388 50229 254850 70597 0 vdd_5v0
+port 51 nsew
+rlabel metal5 254388 22681 254850 28681 0 vss_3v3
 port 52 nsew
 << end >>

@@ -73,8 +73,11 @@ Device classes cap_mim_2f0_m4m5_noshield and cap_mim_2f0fF are equivalent.
 Flattening unmatched subcell ldo in circuit slot_18 (1)(1 instance)
 Flattening unmatched subcell ldo_levelshift in circuit slot_18 (1)(1 instance)
 
-Cell slot_18 (0) disconnected node: vdd_3v3
-Cell slot_18 (0) disconnected node: vss_3v3
+Cell slot_18 (0) disconnected node: analog_bus3
+Cell slot_18 (0) disconnected node: analog_bus2
+Cell slot_18 (0) disconnected node: analog_bus1
+Cell slot_18 (0) disconnected node: ibias0
+Cell slot_18 (0) disconnected node: ibias1
 Cell slot_18 (0) disconnected node: dig_out[0]
 Cell slot_18 (0) disconnected node: dig_out[1]
 Cell slot_18 (0) disconnected node: dig_out[2]
@@ -113,13 +116,13 @@ Cell slot_18 (0) disconnected node: dig_in[22]
 Cell slot_18 (0) disconnected node: dig_in[23]
 Cell slot_18 (0) disconnected node: reset
 Cell slot_18 (0) disconnected node: clk
-Cell slot_18 (0) disconnected node: ibias0
-Cell slot_18 (0) disconnected node: ibias1
-Cell slot_18 (0) disconnected node: analog_bus3
-Cell slot_18 (0) disconnected node: analog_bus2
-Cell slot_18 (0) disconnected node: analog_bus1
-Cell slot_18 (1) disconnected node: vdd_3v3
-Cell slot_18 (1) disconnected node: vss_3v3
+Cell slot_18 (0) disconnected node: vdd_3v3
+Cell slot_18 (0) disconnected node: vss_3v3
+Cell slot_18 (1) disconnected node: analog_bus3
+Cell slot_18 (1) disconnected node: analog_bus2
+Cell slot_18 (1) disconnected node: analog_bus1
+Cell slot_18 (1) disconnected node: ibias0
+Cell slot_18 (1) disconnected node: ibias1
 Cell slot_18 (1) disconnected node: dig_out[0]
 Cell slot_18 (1) disconnected node: dig_out[1]
 Cell slot_18 (1) disconnected node: dig_out[2]
@@ -158,16 +161,16 @@ Cell slot_18 (1) disconnected node: dig_in[22]
 Cell slot_18 (1) disconnected node: dig_in[23]
 Cell slot_18 (1) disconnected node: reset
 Cell slot_18 (1) disconnected node: clk
-Cell slot_18 (1) disconnected node: ibias0
-Cell slot_18 (1) disconnected node: ibias1
-Cell slot_18 (1) disconnected node: analog_bus3
-Cell slot_18 (1) disconnected node: analog_bus2
-Cell slot_18 (1) disconnected node: analog_bus1
+Cell slot_18 (1) disconnected node: vdd_3v3
+Cell slot_18 (1) disconnected node: vss_3v3
 Class slot_18 (0):  Merged 1044 parallel devices.
 Class slot_18 (0):  Merged 9 series devices.
 Class slot_18 (1):  Merged 807 parallel devices.
-Cell slot_18 (0) disconnected node: vdd_3v3
-Cell slot_18 (0) disconnected node: vss_3v3
+Cell slot_18 (0) disconnected node: analog_bus3
+Cell slot_18 (0) disconnected node: analog_bus2
+Cell slot_18 (0) disconnected node: analog_bus1
+Cell slot_18 (0) disconnected node: ibias0
+Cell slot_18 (0) disconnected node: ibias1
 Cell slot_18 (0) disconnected node: dig_out[0]
 Cell slot_18 (0) disconnected node: dig_out[1]
 Cell slot_18 (0) disconnected node: dig_out[2]
@@ -206,13 +209,13 @@ Cell slot_18 (0) disconnected node: dig_in[22]
 Cell slot_18 (0) disconnected node: dig_in[23]
 Cell slot_18 (0) disconnected node: reset
 Cell slot_18 (0) disconnected node: clk
-Cell slot_18 (0) disconnected node: ibias0
-Cell slot_18 (0) disconnected node: ibias1
-Cell slot_18 (0) disconnected node: analog_bus3
-Cell slot_18 (0) disconnected node: analog_bus2
-Cell slot_18 (0) disconnected node: analog_bus1
-Cell slot_18 (1) disconnected node: vdd_3v3
-Cell slot_18 (1) disconnected node: vss_3v3
+Cell slot_18 (0) disconnected node: vdd_3v3
+Cell slot_18 (0) disconnected node: vss_3v3
+Cell slot_18 (1) disconnected node: analog_bus3
+Cell slot_18 (1) disconnected node: analog_bus2
+Cell slot_18 (1) disconnected node: analog_bus1
+Cell slot_18 (1) disconnected node: ibias0
+Cell slot_18 (1) disconnected node: ibias1
 Cell slot_18 (1) disconnected node: dig_out[0]
 Cell slot_18 (1) disconnected node: dig_out[1]
 Cell slot_18 (1) disconnected node: dig_out[2]
@@ -251,11 +254,8 @@ Cell slot_18 (1) disconnected node: dig_in[22]
 Cell slot_18 (1) disconnected node: dig_in[23]
 Cell slot_18 (1) disconnected node: reset
 Cell slot_18 (1) disconnected node: clk
-Cell slot_18 (1) disconnected node: ibias0
-Cell slot_18 (1) disconnected node: ibias1
-Cell slot_18 (1) disconnected node: analog_bus3
-Cell slot_18 (1) disconnected node: analog_bus2
-Cell slot_18 (1) disconnected node: analog_bus1
+Cell slot_18 (1) disconnected node: vdd_3v3
+Cell slot_18 (1) disconnected node: vss_3v3
 Subcircuit summary:
 Circuit 1: slot_18                         |Circuit 2: slot_18                         
 -------------------------------------------|-------------------------------------------
@@ -279,8 +279,11 @@ s18_an[0]                                  |s18_an[0]
 analog_bus0                                |analog_bus0                                
 vdd_5v0                                    |vdd_5v0                                    
 vss_5v0                                    |vss_5v0                                    
-vdd_3v3                                    |vdd_3v3                                    
-vss_3v3                                    |vss_3v3                                    
+analog_bus3                                |analog_bus3                                
+analog_bus2                                |analog_bus2                                
+analog_bus1                                |analog_bus1                                
+ibias0                                     |ibias0                                     
+ibias1                                     |ibias1                                     
 dig_out[0]                                 |dig_out[0]                                 
 dig_out[1]                                 |dig_out[1]                                 
 dig_out[2]                                 |dig_out[2]                                 
@@ -319,11 +322,8 @@ dig_in[22]                                 |dig_in[22]
 dig_in[23]                                 |dig_in[23]                                 
 reset                                      |reset                                      
 clk                                        |clk                                        
-ibias0                                     |ibias0                                     
-ibias1                                     |ibias1                                     
-analog_bus3                                |analog_bus3                                
-analog_bus2                                |analog_bus2                                
-analog_bus1                                |analog_bus1                                
+vdd_3v3                                    |vdd_3v3                                    
+vss_3v3                                    |vss_3v3                                    
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes slot_18 and slot_18 are equivalent.

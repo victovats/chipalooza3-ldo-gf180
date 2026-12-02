@@ -60,6 +60,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import build_layout as bl  # noqa: E402
+import redundant_vias  # noqa: E402
 import report_summary  # noqa: E402
 
 TOP = "ldo_v2"
@@ -567,6 +568,10 @@ def lvs():
 
 def main():
     P = route()
+    write(P)
+    # second pass: a second cut on every single-cut routing via where it fits (redundant_vias.py)
+    n_single, n_done = redundant_vias.add(P, HERE / f"{TOP}.gds", TOP, bl.um)
+    print(f"redundant vias: {n_done} of {n_single} single-cut routing vias doubled")
     write(P)
     for f in HERE.glob("*.ext"):
         f.unlink()
