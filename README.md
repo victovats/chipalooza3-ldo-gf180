@@ -185,11 +185,19 @@ Testbenches can also be opened and simulated individually in xschem
 (`cd simulations && xschem tb_line_reg.sch`). Schematics reference only files
 in this repository or in the PDK via `$PDK_ROOT`.
 
-## 10. Open Items
+## 10. Final Notes
 
 | Item | Status |
 |---|---|
 | Harness integration | Done: slot 18, `gds/slot_18.gds`; DRC (KLayout + magic) and LVS clean; integrated into the harness locally |
 | Quiescent current | 87 uA worst corner vs 100 uA limit (13% margin) |
-| Large `VOUT` capacitance | 50 pF: phase margin 26° at no load (worst corner); needs a minimum load |
+| Large `VOUT` capacitance | 50 pF: phase margin 26° at no load (worst corner); see warning below |
 | Fast load steps | 0→10 mA in 1 us: −249 / +343 mV; ns edges need external decoupling |
+
+> [!WARNING]
+> **Measuring `VOUT` off-chip.** The loop is designed for ~2 pF on `VOUT`. Pad, board traces,
+> probes and cables can add 20 - 100 pF, which cuts the phase margin (26° at 50 pF, no load)
+> and makes `VOUT` ring. When testing:
+> - always draw at least 0.1 - 1 mA (e.g. 3.3 - 33 kOhm from `VOUT` to `VSS`);
+> - keep the `VOUT` connection short / use a low-capacitance probe;
+> - ringing at no load with a long cable is this effect, not a fault.
