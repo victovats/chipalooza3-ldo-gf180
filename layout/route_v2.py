@@ -60,6 +60,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import build_layout as bl  # noqa: E402
+import decap_fill  # noqa: E402
 import redundant_vias  # noqa: E402
 import report_summary  # noqa: E402
 
@@ -497,7 +498,7 @@ def route():
 def write(P):
     place = (HERE / f"{PLACE}.mag").read_text().splitlines()
     assert place[:3] == ["magic", f"tech {bl.PDK}", "magscale 1 10"] and place[-1] == "<< end >>"
-    uses = place[4:-1]                   # the placement's "use" records
+    uses = place[4:-1] + getattr(P, "extra_uses", [])   # the placement's "use" records (+ the decap)
     hdr = ["magic", f"tech {bl.PDK}", "magscale 1 10", "timestamp 0"]
     (HERE / f"{TOP}.mag").write_text("\n".join(hdr + uses + ["<< end >>"]) + "\n")
     t = ["addpath mag", f"load {TOP}", "snap internal"]
@@ -590,6 +591,11 @@ def lvs():
 
 def main():
     P = route()
+    write(P)
+    # MOS decap (VIN-VSS) in the block's free space (decap_fill.py)
+    dc = decap_fill.add(P, HERE / f"{TOP}.gds", TOP, bl.um)
+    print(f"decap: {dc['gate_um2']} um^2 of gate at {dc['center']}, {dc['vin_vias']} VIN via(s), "
+          f"{dc['vss_stacks']} VSS via stacks")
     write(P)
     # second pass: a second cut on every single-cut routing via where it fits (redundant_vias.py)
     n_single, n_done = redundant_vias.add(P, HERE / f"{TOP}.gds", TOP, bl.um)

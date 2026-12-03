@@ -4,7 +4,7 @@ RESULT: PASS - Final result: Circuits match uniquely.
 Property (W / L / value) errors: none
 
 layout                                     | schematic
-Number of devices: 28                      |Number of devices: 28
+Number of devices: 29                      |Number of devices: 29
 Number of nets: 18                         |Number of nets: 18
 
 30 dummy devices (gate tied to the bulk, always off) removed before the compare.

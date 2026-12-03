@@ -231,17 +231,25 @@ def route():
     while x + 20.0 <= bx(vss[0]):                                   # teeth up onto the block's VSS rail
         P.rect("metal5", x, VSS_BOT[0], x + 20.0, vss[1] + OY + 0.2)
         x += 23.0
-    P.rect("metal5", 14.0, VSS_TOP[0], FIELD_X1, VSS_TOP[1])
+    P.rect("metal5", FIELD_X1 - 32.0, VSS_TOP[0], FIELD_X1, VSS_TOP[1])
     vss = PIN["vss_5v0"]["box"]
     P.rect("metal5", FIELD_X1 - 1.0, vss[1], SX - 0.02, vss[3])
+    # right-edge metal4 strap: bottom bus -> (channel plane) -> top bus / vss_5v0
+    xs0, xs1 = FIELD_X1 - 22.0, FIELD_X1 - 2.0
+    P.rect("metal4", xs0, VSS_BOT[0] + 0.5, xs1, VSS_TOP[1] - 0.5)
+    P.rect("via4", xs0 + 0.5, VSS_BOT[0] + 1.0, xs1 - 0.5, VSS_BOT[1] - 1.0)
+    P.rect("via4", xs0 + 0.5, VSS_TOP[0] + 1.0, xs1 - 0.5, VSS_TOP[1] - 1.0)
 
     # ---- VIN: the metal5 sheet from the block's VIN rail up to the vdd_5v0 pin
-    for i, (ya, yb) in enumerate(VIN_STRIPES):
-        xa = bx(BLK["vin"][0]) - 0.9 if i == 0 else (VREF_GAP if i == 1 else 14.0)
-        P.rect("metal5", xa, ya, FIELD_X1, yb)
-    for x in range(240, int(FIELD_X1) - 10, 100):                 # 10 um bars join the stripes
-        P.rect("metal5", x, VIN_STRIPES[1][0], x + 10.0, VIN_STRIPES[-1][1])
+    # the block's VIN rail extended to the right edge, a second stripe above it (over the
+    # channel's metal4 VSS plane), 10 um bars between them, and a 16 um bar up to vdd_5v0
+    (r0, r1), (s0, s1) = VIN_STRIPES[0], VIN_STRIPES[1]
+    P.rect("metal5", bx(BLK["vin"][0]) - 0.9, r0, FIELD_X1, r1)
+    P.rect("metal5", BRE + 17.0, s0, FIELD_X1, s1)
+    for x in range(int(BRE) + 40, int(FIELD_X1) - 40, 100):
+        P.rect("metal5", x, r0, x + 10.0, s1)
     vdd = PIN["vdd_5v0"]["box"]
+    P.rect("metal5", FIELD_X1 - 16.0, r0, FIELD_X1, vdd[3])       # with the pin strip: 28 um (< 30, MSLOT5.1)
     P.rect("metal5", FIELD_X1 - 1.0, vdd[1], SX - 0.02, vdd[3])
 
     # ---- channel: VSS metal4 plane (+ over the block top and the riser lane)
@@ -291,28 +299,6 @@ def route():
     P.v("metal3", 6.0, Y_FB, an0[1] + 2.0, w=0.5)
     P.rect("metal3", an0[0], an0[1] + 1.0, 8.0, an0[3] - 1.0)
 
-    # ---- decap columns: extensions and via4 onto the metal5 sheet / buses
-    for cx, cy in tiles(LOWER):
-        top = LOWER["y0"] + LOWER["ny"] * TH
-        if cy == LOWER["y0"] + TH / 2:                              # bottom row: VSS bus
-            P.rect("via4", cx + VSS_STRAP[0] + 0.2, VSS_BOT[0] + 4.0, cx + VSS_STRAP[1] - 0.2, VSS_BOT[1] - 0.5)
-        if cy == top - TH / 2:                                      # top row: run up to the sheet / plane
-            P.rect("metal4", cx + VIN_STRAP[0], top - 0.5, cx + VIN_STRAP[1], 160.0)
-            P.rect("via4", cx + VIN_STRAP[0] + 0.2, 146.1, cx + VIN_STRAP[1] - 0.2, 151.05)
-            ya = VIN_STRIPES[1][0] + 0.5
-            P.rect("via4", cx + VIN_STRAP[0] + 0.2, ya, cx + VIN_STRAP[1] - 0.2, 159.5)
-            P.rect("metal4", cx + VSS_STRAP[0], top - 0.5, cx + VSS_STRAP[1], CH_LO + 0.5)
-    for cx, cy in tiles(UPPER):
-        if cy == UPPER["y0"] + TH / 2:                              # bottom row: VSS columns onto the plane
-            P.rect("metal4", cx + VSS_STRAP[0], CH_HI - 0.5, cx + VSS_STRAP[1], UPPER["y0"] + 0.5)
-        for ya, yb in VIN_STRIPES[1:]:                              # VIN column -> every stripe above it
-            a, b = max(cy - TH / 2 + 1.0, ya + 0.5), min(cy + TH / 2 - 1.0, yb - 0.5)
-            if b - a > 1.0:
-                P.rect("via4", cx + VIN_STRAP[0] + 0.2, a, cx + VIN_STRAP[1] - 0.2, b)
-        if cy > VIN_SHEET_Y[1]:                                     # row under the VSS bus
-            ya, yb = max(cy - TH / 2 + 1.0, VSS_TOP[0] + 1.0), min(cy + TH / 2 - 1.0, VSS_TOP[1] - 1.0)
-            assert yb - ya > 10.0, "top row is not under the VSS bus"
-            P.rect("via4", cx + VSS_STRAP[0] + 0.2, ya, cx + VSS_STRAP[1] - 0.2, yb)
     return P, pins
 
 
@@ -321,11 +307,6 @@ def write(P, pins):
     b = BBOX
     uses = [f"use {BLOCK}  ldo", "timestamp 0", f"transform -1 0 {u(MX)} 0 1 {u(OY)}",
             f"box {u(b[0])} {u(b[1])} {u(b[2])} {u(b[3])}"]
-    for name, f in (("dcap_lo", LOWER), ("dcap_hi", UPPER)):
-        uses += [f"use {TILE}  {name}",
-                 f"array 0 {f['nx'] - 1} {u(TW)} 0 {f['ny'] - 1} {u(TH)}", "timestamp 0",
-                 f"transform 1 0 {u(f['x0'] + TW / 2)} 0 1 {u(f['y0'] + TH / 2)}",
-                 f"box {u(-TW / 2)} {u(-TH / 2)} {u(TW / 2)} {u(TH / 2)}"]
     hdr = ["magic", f"tech {bl.PDK}", "magscale 1 10", "timestamp 0"]
     (HERE / f"{TOP}.mag").write_text("\n".join(hdr + uses + ["<< end >>"]) + "\n")
     t = ["addpath mag", f"load {TOP}", "snap internal"] + paint_tcl(P)
@@ -347,25 +328,15 @@ def write(P, pins):
 
 
 def schematic():
-    """Slot-level reference netlist: the LDO (schematic netlist) plus the decap bank."""
-    n_tiles = LOWER["nx"] * LOWER["ny"] + UPPER["nx"] * UPPER["ny"]
+    """Slot-level reference netlist: the LDO (schematic netlist, which includes its decap)."""
     ports = [p["name"] for p in PINS]
     ldo = bl.SCH_NETLIST.read_text()
     m = re.search(r"(?m)^\.subckt ldo (.*)$", ldo)
     order = m.group(1).split()
     conn = [CONNECT[p] for p in order]
-    lines = [f"* {TOP}: Chipalooza #3 slot 18 = LDO + MOS decoupling bank (generated by layout/slot18.py)",
-             f"* {n_tiles} decap tiles, each nfet_06v0 W=40u L=8u x 4 fingers, gate = VIN, S/D/B = VSS", "",
-             f".subckt {TOP} {' '.join(ports)}",
-             f"xldo {' '.join(conn)} ldo"]
-    k = 0
-    for _ in range(n_tiles):
-        for _f in range(DEV["nf"]):
-            k += 1
-            lines.append(f"xdc{k} vss_5v0 vdd_5v0 vss_5v0 vss_5v0 nfet_06v0 w={DEV['w']}u l={DEV['l']}u")
-    lines += [".ends", ""]
+    lines = [f"* {TOP}: Chipalooza #3 slot 18 = the LDO block wired to the harness pins (generated by layout/slot18.py)",
+             "", f".subckt {TOP} {' '.join(ports)}", f"xldo {' '.join(conn)} ldo", ".ends", ""]
     SCH_OUT.write_text("\n".join(lines) + "\n" + ldo)
-    return n_tiles
 
 
 def lvs():
@@ -404,13 +375,9 @@ def drc():
 
 
 def main():
-    gen_device()
-    make_tile()
     P, pins = route()
     write(P, pins)
-    n_tiles = schematic()
-    gate = n_tiles * DEV["w"] * DEV["l"] * DEV["nf"]
-    print(f"decap bank: {n_tiles} tiles, {n_tiles * DEV['nf']} fingers, {gate:.0f} um^2 of gate")
+    schematic()
     n, ok, tail = lvs()
     report_summary.lvs_result(HERE / "lvs" / f"{TOP}.out", HERE / "lvs" / f"{TOP}_lvs_result.txt", n,
                               "Extracted with 'extract unique': same-name labels count as one net only "

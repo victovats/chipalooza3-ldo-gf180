@@ -72,17 +72,17 @@ Cell pin lists are equivalent.
 Device classes cap_mim_2f0_m4m5_noshield and cap_mim_2f0fF are equivalent.
 Flattening unmatched subcell ldo_levelshift in circuit ldo (1)(1 instance)
 
-Class ldo_v2 (0):  Merged 237 parallel devices.
+Class ldo_v2 (0):  Merged 240 parallel devices.
 Class ldo_v2 (0):  Merged 9 series devices.
 Subcircuit summary:
 Circuit 1: ldo_v2                          |Circuit 2: ldo                             
 -------------------------------------------|-------------------------------------------
 nfet_05v0 (20->11)                         |nfet_05v0 (11)                             
 pfet_06v0 (231->9)                         |pfet_06v0 (15->9)                          
-nfet_06v0 (9->3)                           |nfet_06v0 (3)                              
+nfet_06v0 (13->4)                          |nfet_06v0 (4)                              
 ppolyf_u_1k_6p0 (13->4)                    |ppolyf_u_1k_6p0 (4)                        
 cap_mim_2f0_m4m5_noshield (1)              |cap_mim_2f0fF (1)                          
-Number of devices: 28                      |Number of devices: 28                      
+Number of devices: 29                      |Number of devices: 29                      
 Number of nets: 18                         |Number of nets: 18                         
 ---------------------------------------------------------------------------------------
 Netlists match uniquely.

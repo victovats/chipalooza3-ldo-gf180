@@ -440,3 +440,22 @@ C {devices/lab_pin.sym} 560 -830 2 0 {name=lbo17 sig_type=std_logic lab=VSS}
 C {devices/lab_pin.sym} 520 -860 0 0 {name=lbo18 sig_type=std_logic lab=ENB_5V}
 C {devices/lab_pin.sym} 560 -860 2 0 {name=lbo19 sig_type=std_logic lab=VSS}
 T {Bias shutdown: EN low opens MBIASSW and grounds the mirror gates} 240 -1090 0 0 0.3 0.3 {}
+C {symbols/nfet_06v0.sym} 2900 -200 0 0 {name=MCDEC
+L=9u
+W=152u
+nf=4
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'" nrs="'0.18u / W'"
+sa=0 sb=0 sd=0
+model=nfet_06v0
+spiceprefix=X
+}
+C {devices/lab_pin.sym} 2920 -230 2 0 {name=lcdec1 sig_type=std_logic lab=VSS}
+C {devices/lab_pin.sym} 2880 -200 0 0 {name=lcdec2 sig_type=std_logic lab=VIN}
+C {devices/lab_pin.sym} 2920 -170 2 0 {name=lcdec3 sig_type=std_logic lab=VSS}
+C {devices/lab_pin.sym} 2920 -200 2 0 {name=lcdec4 sig_type=std_logic lab=VSS}
+T {Decap: MOS capacitor VIN-VSS (gate = VIN), ~3.1 pF, in the free space of the layout block} 2800 -300 0 0 0.3 0.3 {}

@@ -163,9 +163,8 @@ Cell slot_18 (1) disconnected node: reset
 Cell slot_18 (1) disconnected node: clk
 Cell slot_18 (1) disconnected node: vdd_3v3
 Cell slot_18 (1) disconnected node: vss_3v3
-Class slot_18 (0):  Merged 1044 parallel devices.
+Class slot_18 (0):  Merged 240 parallel devices.
 Class slot_18 (0):  Merged 9 series devices.
-Class slot_18 (1):  Merged 807 parallel devices.
 Cell slot_18 (0) disconnected node: analog_bus3
 Cell slot_18 (0) disconnected node: analog_bus2
 Cell slot_18 (0) disconnected node: analog_bus1
@@ -259,9 +258,9 @@ Cell slot_18 (1) disconnected node: vss_3v3
 Subcircuit summary:
 Circuit 1: slot_18                         |Circuit 2: slot_18                         
 -------------------------------------------|-------------------------------------------
-nfet_06v0 (817->4)                         |nfet_06v0 (811->4)                         
 nfet_05v0 (20->11)                         |nfet_05v0 (11)                             
 pfet_06v0 (231->9)                         |pfet_06v0 (15->9)                          
+nfet_06v0 (13->4)                          |nfet_06v0 (4)                              
 ppolyf_u_1k_6p0 (13->4)                    |ppolyf_u_1k_6p0 (4)                        
 cap_mim_2f0_m4m5_noshield (1)              |cap_mim_2f0fF (1)                          
 Number of devices: 29                      |Number of devices: 29                      
@@ -275,10 +274,10 @@ Circuit 1: slot_18                         |Circuit 2: slot_18
 vbias                                      |vbias                                      
 enable                                     |enable                                     
 s18_an[1]                                  |s18_an[1]                                  
+vss_5v0                                    |vss_5v0                                    
 s18_an[0]                                  |s18_an[0]                                  
 analog_bus0                                |analog_bus0                                
 vdd_5v0                                    |vdd_5v0                                    
-vss_5v0                                    |vss_5v0                                    
 analog_bus3                                |analog_bus3                                
 analog_bus2                                |analog_bus2                                
 analog_bus1                                |analog_bus1                                
