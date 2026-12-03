@@ -1,7 +1,7 @@
 # LDO layout v2 — compact, matched, fully wired
 
 Second layout of the GF180MCU capless LDO (5 V → 3.3 V, 10 mA), built after
-the first one ([../layout_v1/README.md](../layout_v1/README.md)) to make the block smaller and
+the first one (v1, no longer in the repo; it is in the git history before this commit) to make the block smaller and
 better matched. Same schematic; only Cc's plate shape changed (same area,
 +0.1 % capacitance).
 
@@ -11,7 +11,6 @@ Related documents:
 |---|---|
 | [Project README](../README.md) | The LDO block: pins, specs, test plan, final results, open items |
 | [Simulation README](../simulations/README.md) | Schematic (pre-layout) simulations and testbenches |
-| [v1 layout README](../layout_v1/README.md) | The first layout (kept in `layout_v1/`) and its post-layout results |
 
 | | v1 | **v2** |
 |---|---|---|
@@ -20,8 +19,8 @@ Related documents:
 | Guard rings | one per device | **two**: one p+ ring for every NMOS, one n-well for every PMOS but the pass device |
 | Input pair / mirror load | ABBA, 1 dummy per end | **2-D common centroid** (A B B A over B A A B), 2 dummies per end |
 | Supply | buses over the pass device | **VIN and VSS rails edge to edge** (a grid the slot can join from either side), VOUT bus to the VOUT pin, Kelvin sense line |
-| DRC (official KLayout deck) | [clean](../layout_v1/README.md) | **[clean](lvs/ldo_v2_drc_errors.txt)** (whole-die density rules are met by chip-level fill) |
-| LVS (netgen vs the schematic) | [match](../layout_v1/lvs/comp.out) | **[match, no property errors](lvs/ldo_v2_lvs_result.txt)** |
+| DRC (official KLayout deck) | clean | **[clean](lvs/ldo_v2_drc_errors.txt)** (whole-die density rules are met by chip-level fill) |
+| LVS (netgen vs the schematic) | match | **[match, no property errors](lvs/ldo_v2_lvs_result.txt)** |
 | Post-layout (RC-extracted), all 45 corners | all specs pass | **all specs pass** |
 | Worst-case phase margin (2 pF) | 65.7° | **64.4°** |
 

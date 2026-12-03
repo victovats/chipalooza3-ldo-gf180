@@ -3,7 +3,6 @@
 
     cd layout/pex && python3 emir_check.py
 
-Same method as ../../layout_v1/pex/emir_check.py (v1):
 IR drop: a DC operating point of the RC-extracted netlist (ldo_pex_rc.spice) at
 the worst current condition (VIN = 5 V, EN on, 10 mA load); extresist splits each
 power net into resistor segments, and every segment node is compared with the
