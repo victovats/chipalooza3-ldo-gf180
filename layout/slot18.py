@@ -231,25 +231,29 @@ def route():
     while x + 20.0 <= bx(vss[0]):                                   # teeth up onto the block's VSS rail
         P.rect("metal5", x, VSS_BOT[0], x + 20.0, vss[1] + OY + 0.2)
         x += 23.0
-    P.rect("metal5", FIELD_X1 - 32.0, VSS_TOP[0], FIELD_X1, VSS_TOP[1])
+    P.rect("metal5", FIELD_X1 - 48.0, VSS_TOP[0], FIELD_X1, VSS_TOP[1])
     vss = PIN["vss_5v0"]["box"]
     P.rect("metal5", FIELD_X1 - 1.0, vss[1], SX - 0.02, vss[3])
-    # right-edge metal4 strap: bottom bus -> (channel plane) -> top bus / vss_5v0
-    xs0, xs1 = FIELD_X1 - 22.0, FIELD_X1 - 2.0
+    # metal4 strap: bottom bus -> (channel plane) -> top bus / vss_5v0. It runs LEFT of the
+    # VIN bar (FIELD_X1 - 16 .. FIELD_X1, metal5) so VSS and VIN only cross where unavoidable
+    # (the two VIN stripes from the block), instead of running stacked up the right edge.
+    xs0, xs1 = FIELD_X1 - 44.0, FIELD_X1 - 24.0
     P.rect("metal4", xs0, VSS_BOT[0] + 0.5, xs1, VSS_TOP[1] - 0.5)
     P.rect("via4", xs0 + 0.5, VSS_BOT[0] + 1.0, xs1 - 0.5, VSS_BOT[1] - 1.0)
     P.rect("via4", xs0 + 0.5, VSS_TOP[0] + 1.0, xs1 - 0.5, VSS_TOP[1] - 1.0)
 
     # ---- VIN: the metal5 sheet from the block's VIN rail up to the vdd_5v0 pin
-    # the block's VIN rail extended to the right edge, a second stripe above it (over the
-    # channel's metal4 VSS plane), 10 um bars between them, and a 16 um bar up to vdd_5v0
-    (r0, r1), (s0, s1) = VIN_STRIPES[0], VIN_STRIPES[1]
+    # the block's VIN rail extended to the right edge, a second 28 um stripe BELOW it (in
+    # the empty lower area, not over the channel's metal4 VSS plane, so VIN and VSS only
+    # cross where unavoidable), 10 um bars between them, and a 16 um bar up to vdd_5v0
+    (r0, r1) = VIN_STRIPES[0]
+    s0, s1 = r0 - 2.6 - 28.0, r0 - 2.6
     P.rect("metal5", bx(BLK["vin"][0]) - 0.9, r0, FIELD_X1, r1)
     P.rect("metal5", BRE + 17.0, s0, FIELD_X1, s1)
     for x in range(int(BRE) + 40, int(FIELD_X1) - 40, 100):
-        P.rect("metal5", x, r0, x + 10.0, s1)
+        P.rect("metal5", x, s0, x + 10.0, r1)
     vdd = PIN["vdd_5v0"]["box"]
-    P.rect("metal5", FIELD_X1 - 16.0, r0, FIELD_X1, vdd[3])       # with the pin strip: 28 um (< 30, MSLOT5.1)
+    P.rect("metal5", FIELD_X1 - 16.0, s0, FIELD_X1, vdd[3])       # with the pin strip: 28 um (< 30, MSLOT5.1)
     P.rect("metal5", FIELD_X1 - 1.0, vdd[1], SX - 0.02, vdd[3])
 
     # ---- channel: VSS metal4 plane (+ over the block top and the riser lane)
