@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Chipalooza #3 slot 18: the LDO block in the slot, wired to the harness pins, plus a
-MOS decoupling-capacitor bank (VIN to VSS) in all the remaining space.
+"""Chipalooza #3 slot 18: the LDO block in the slot, wired to the harness pins.
 
     cd layout && python3 slot18.py          # build, then KLayout DRC + LVS
 
 Output: ../gds/slot_18.gds (top cell slot_18, the name the harness looks for),
 slot_18.mag, lvs/slot_18_* reports, ../netlist/schematic/slot_18.spice (the
-slot-level reference netlist: the LDO plus the decaps).
+slot-level reference netlist: the LDO, which includes its own decap MCDEC).
 
 Slot 18 (1274.27 x 412.71 um, pins from harness_slot_pins.json): power on the
 right edge (vdd_5v0 / vss_5v0, metal5), shared signals on the right edge
@@ -27,15 +26,15 @@ Floorplan (slot coordinates, um):
     y 31.6 - 153.0. VOUT leaves on metal5 straight into s18_an[1] (left edge).
   * Signal channel, y 165 - 212, the full slot width: EN, VREF, FB_BUF and
     EAOUT_BUF on metal3, a VSS guard track between every pair of signals,
-    a VSS metal4 plane over the whole channel (no decaps under it). The VIN
-    metal5 sheet passes over this plane, so no signal sees VIN directly.
-  * Decap bank: two fields of identical tiles, under the VIN metal5 sheet and the
-    VSS metal5 buses (lower: right of the block; upper: above the channel).
-    Tile = one nfet_06v0, W 40 um x L 8 um x 4 fingers (1280 um^2 of gate, about
-    2.9 pF at 5 V), gate = VIN, source / drain / bulk ring = VSS. Each tile has a
-    VSS metal4 strap and a VIN metal4 strap running its full height, so the
-    tiles of a column form continuous metal4 columns; the metal5 sheet / buses
-    tie the columns together (a VIN / VSS mesh).
+    a VSS metal4 plane over the whole channel.
+  * Power: VIN on metal5 from the block's VIN rail to vdd_5v0 (stripes <= 28 um wide,
+    MSLOT5.1); VSS on a metal5 bus along the bottom edge, teeth up to the block's VSS
+    rail, joined to vss_5v0 by a metal4 strap left of the VIN bar (VIN and VSS do not
+    run on top of each other).
+  * Outline: FIXED_BBOX = (0, 0) - (SX, SY), so slot_18's bounding box equals the
+    harness's slot18_wrapper.
+  * No decap at slot level (the LDO block has its own, MCDEC, in its free space).
+    gen_device() / make_tile() are kept from the earlier slot-wide bank but unused.
 """
 import json
 import re

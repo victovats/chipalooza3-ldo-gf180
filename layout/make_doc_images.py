@@ -144,6 +144,12 @@ def main():
     pg, pb = flipped_layout("ldo_v2_place_snug.gds", "_placed.gds")
     render(pg, "flipped", db.DBox(pb.left - 2, pb.bottom - 2, pb.right + 2, pb.top + 2), "v2_placement.png", 2800)
     (DOC / "_placed.gds").unlink()
+    # the whole Chipalooza slot 18 (slot18.py output), as delivered
+    sg = HERE.parent / "gds" / "slot_18.gds"
+    l = db.Layout()
+    l.read(str(sg))
+    sb = l.cell("slot_18").dbbox()
+    render(sg, "slot_18", db.DBox(sb.left - 2, sb.bottom - 2, sb.right + 2, sb.top + 2), "slot18_overview.png", 3200)
 
 
 def labelled(full):
@@ -171,6 +177,12 @@ def labelled(full):
     for k, txt in big.items():
         b = fbox(k, 0)
         tag(*px((b.left + b.right) / 2, (b.bottom + b.top) / 2), txt, font, "#1f5fb4")
+    # VIN decap (decap_fill.py places it in the largest free rectangle after routing)
+    l = db.Layout()
+    l.read(str(HERE / "ldo_v2.gds"))
+    dec = next(i for i in l.top_cell().each_inst() if i.cell.name.startswith("gl_nmos_38x9"))
+    q = dec.dbbox()
+    tag(*px((q.left + q.right) / 2, -(q.bottom + q.top) / 2), "MCDEC\nVIN decap 2.9 pF", small, "#2e7d32")
     for k, txt, (dx, dy) in (("MREFEA_MBIAS", "bias mirror", (0, -150)), ("MPDEA", "MPDEA", (40, -230)),
                              ("MFBBUF", "MFBBUF", (150, -300)), ("MEAOUTBUF", "MEAOUTBUF", (330, -170))):
         b = fbox(k, 0)

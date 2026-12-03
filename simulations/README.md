@@ -35,10 +35,10 @@ The EN level shifter (`xschem/ldo_levelshift.sch`) translates the 3.3 V harness 
 | Phase margin (C_out = 2 pF, 0–10 mA) | ≥ 45° | 86° (5 mA) | 70.6° (fs, 110 °C, no load) | PASS |
 | EN off → VOUT | 0 V | 0.00 mV | – | PASS |
 | Shutdown current (EN = 0) | – | 0.19 nA | 3.3 nA (ff, 110 °C) | info |
-| PSRR at 10 kHz / 1 MHz | – | 44.0 / 5.2 dB | – | info |
+| PSRR at 10 kHz / 1 MHz | – | 43.9 / 5.2 dB | – | info |
 | Load step 0 → 10 mA (1 µs edges) | – | −212 / +313 mV | – | info |
 | Line step 5.0 → 4.5 V (1 µs edges) | – | −54 / +52 mV | – | info |
-| EN turn-on time (to 3.2 V) | – | 1.65 µs | – | info |
+| EN turn-on time (to 3.2 V) | – | 1.66 µs | – | info |
 | EN switching threshold | 3.3 V logic | 1.39 / 1.58 V at VIN 4.5 / 5.5 V | – | PASS |
 
 Corners: 5 MOS corners (tt, ff, ss, fs, sf) × 3 poly-resistor / MIM-cap corners
@@ -72,12 +72,9 @@ All testbenches are xschem schematics in this folder (`tb_*.sch`). Each one inst
 | `tb_iq` | operating point | no load, EN = 3.3 V then 0 V | current from VIN; test-buffer levels |
 | `stability.py` | AC loop gain | loop opened at the input-pair gate (see below) | unity-gain frequency, phase margin, gain margin |
 
-Every result plot carries a "Test conditions" panel with the exact load, sweep and metric.
-
 ## Results
 
-Each plot below is shown at full width. Every plot has a "Test conditions" panel under the
-graph with the exact load, sweep and metric.
+Every plot has a "Test conditions" panel with the exact load, sweep and metric.
 
 ### Load regulation
 
@@ -123,7 +120,7 @@ VOUT when VIN steps 5.0 → 4.5 → 5.0 V with 1 µs edges at 5 mA. Result: −5
 ### Enable: turn-on and turn-off
 
 VOUT (and EN) when EN pulses 0 → 3.3 V → 0 with a 660 Ω load. Result: VOUT reaches 3.2 V
-1.65 µs after EN rises, and returns to 0 V when EN falls.
+1.66 µs after EN rises, and returns to 0 V when EN falls.
 
 ![EN transient](results/en.png)
 
@@ -141,16 +138,13 @@ Result: 60.0 µA on (spec ≤ 100 µA), 0.19 nA in shutdown.
 
 ![quiescent and shutdown current](results/iq.png)
 
-### Loop gain (stability)
+## Stability (loop gain)
 
 Gain (top) and phase (bottom) of the regulation loop at every load, typical corner, 2 pF on
 VOUT. Phase margin is how far the phase curve is from −180° where the gain curve crosses
-0 dB, here around 1.5 MHz. Result: 70.6° in the worst case (target ≥ 45°). Details in the
-next section.
+0 dB (around 1.5 MHz).
 
 ![loop gain](results/stability.png)
-
-## Stability (loop gain)
 
 `stability.py` opens the regulation loop for AC at the gate of the input transistor MIN1.
 The gate gets its own node FBG, joined to the divider output FB through a 1 GH inductor:
@@ -164,9 +158,7 @@ at output capacitances of 2 pF and 50 pF.
 | Output capacitance | Worst phase margin | Where | UGF range | Min gain margin |
 |---|---|---|---|---|
 | 2 pF | **70.6°** | fs, 110 °C, no load | 1.31 – 1.94 MHz | 14.2 dB |
-| 50 pF | 29.2° | fs, 110 °C, no load | 0.80 – 1.93 MHz | 13.4 dB |
-
-The low-frequency loop gain is 49–75 dB.
+| 50 pF | 29.2° | fs, 110 °C, no load | 0.80 – 1.93 MHz | 13.5 dB |
 
 Light load is the weak point, as in any capless LDO. The output pole sits at
 ≈ g_m(pass) / C_out, and the pass device's transconductance falls with its current.
@@ -198,12 +190,11 @@ capacitive loads must be supported.
 
 ## Other design checks
 
-- **On-chip decoupling.** Ideal decaps of 5–20 pF were tried on VIN (with a 2 Ω + 5 nH supply
-  model) and on VOUT. VIN decap: no change below 10 MHz. VOUT decap: the 1 µs load-step dip
-  got worse (212 → 233 mV at 20 pF) because the output pole moves down. A fast (10 ns) 10 mA
-  step dips ≈ 1 V whatever the decap. Holding it within 0.1 V would need ≈ 20 nF, which is not
-  feasible on-chip. **No decap is used.** Loads with fast current edges need their own
-  capacitance.
+- **Decoupling.** Ideal decaps of 5–20 pF on VOUT made the 1 µs load-step dip worse
+  (212 → 233 mV at 20 pF; the output pole moves down), and a 10 ns step dips ≈ 1 V whatever
+  the decap, so there is no decap on VOUT. The block has a 2.9 pF MOS decap on VIN (MCDEC,
+  placed in free layout space); it was added after the tables above were run and leaves them
+  unchanged (re-checked: Iq 60.05 µA).
 - **Shared buffer bias.** The two test buffers (FB_BUF, EAOUT_BUF) share one 2 MΩ bias leg
   (RrefEA → MREFEA, mirrored to MBIASEA and MBIASFB). Compared with the earlier two-leg
   version: identical specs at all 45 corners, buffer levels unchanged, Iq 62.2 → 60.0 µA

@@ -192,7 +192,7 @@ in this repository or in the PDK via `$PDK_ROOT`.
 | Harness integration | Done: slot 18, `gds/slot_18.gds`; DRC (KLayout + magic) and LVS clean; integrated into the harness locally |
 | Quiescent current | 87 uA worst corner vs 100 uA limit (13% margin) |
 | Large `VOUT` capacitance | 50 pF: phase margin 26° at no load (worst corner); see warning below |
-| Fast load steps | 0→10 mA in 1 us: −249 / +343 mV; ns edges need external decoupling |
+| Fast load steps | A sudden load change [makes `VOUT` jump briefly](simulations/results_v2_pex_rc/tran_load.png): −249 mV when the load steps 0 → 10 mA in 1 µs, +343 mV when it steps back to 0. No spec covers this. When testing, change the load slowly (over more than 1 µs) and keep a small minimum load. |
 
 > [!WARNING]
 > **Measuring `VOUT` off-chip.** The loop is designed for ~2 pF on `VOUT`. Pad, board traces,
@@ -200,4 +200,5 @@ in this repository or in the PDK via `$PDK_ROOT`.
 > and makes `VOUT` ring. When testing:
 > - always draw at least 0.1 - 1 mA (e.g. 3.3 - 33 kOhm from `VOUT` to `VSS`);
 > - keep the `VOUT` connection short / use a low-capacitance probe;
+> - change the load slowly (slower than 1 µs); a big capacitor on `VOUT` would reduce the jumps but makes ringing worse;
 > - ringing at no load with a long cable is this effect, not a fault.
