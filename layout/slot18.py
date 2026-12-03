@@ -314,7 +314,9 @@ def write(P, pins):
     hdr = ["magic", f"tech {bl.PDK}", "magscale 1 10", "timestamp 0"]
     (HERE / f"{TOP}.mag").write_text("\n".join(hdr + uses + ["<< end >>"]) + "\n")
     t = ["addpath mag", f"load {TOP}", "snap internal"] + paint_tcl(P)
-    # boundary (the wrapper's own 0/0 shape is drawn by the harness)
+    # slot outline: magic writes FIXED_BBOX as the GDS 0/0 boundary, the same box the wrapper has,
+    # so slot_18's bounding box equals slot18_wrapper's (0, 0) - (SX, SY)
+    t += [f'property FIXED_BBOX "0 0 {u(SX)} {u(SY)}"']
     for i, (net, layer, r) in enumerate(pins, 1):
         t += [f"box values {u(r[0])} {u(r[1])} {u(r[2])} {u(r[3])}", f"label {{{net}}} c {layer}", f"port make {i}"]
     GDS_OUT.parent.mkdir(exist_ok=True)

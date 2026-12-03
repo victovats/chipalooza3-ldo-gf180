@@ -4782,7 +4782,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (0.24,2;0.24,400.5;1274.25,400.5;1274.25,2)</value>
+    <value>polygon: (0,0;0,412.71;1274.27,412.71;1274.27,0)</value>
    </values>
   </item>
   <item>
@@ -4794,7 +4794,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (0.24,2;0.24,400.5;1274.25,400.5;1274.25,2)</value>
+    <value>polygon: (0,0;0,412.71;1274.27,412.71;1274.27,0)</value>
    </values>
   </item>
   <item>
@@ -4806,7 +4806,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (0.24,2;0.24,400.5;1274.25,400.5;1274.25,2)</value>
+    <value>polygon: (0,0;0,412.71;1274.27,412.71;1274.27,0)</value>
    </values>
   </item>
   <item>
@@ -4818,7 +4818,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (0.24,2;0.24,400.5;1274.25,400.5;1274.25,2)</value>
+    <value>polygon: (0,0;0,412.71;1274.27,412.71;1274.27,0)</value>
    </values>
   </item>
   <item>
@@ -4830,7 +4830,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (0.24,2;0.24,400.5;1274.25,400.5;1274.25,2)</value>
+    <value>polygon: (0,0;0,412.71;1274.27,412.71;1274.27,0)</value>
    </values>
   </item>
   <item>
@@ -4842,7 +4842,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (0.24,2;0.24,400.5;1274.25,400.5;1274.25,2)</value>
+    <value>polygon: (0,0;0,412.71;1274.27,412.71;1274.27,0)</value>
    </values>
   </item>
   <item>
@@ -4854,7 +4854,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (0.24,2;0.24,400.5;1274.25,400.5;1274.25,2)</value>
+    <value>polygon: (0,0;0,412.71;1274.27,412.71;1274.27,0)</value>
    </values>
   </item>
   <item>
@@ -4866,7 +4866,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (0.24,2;0.24,400.5;1274.25,400.5;1274.25,2)</value>
+    <value>polygon: (0,0;0,412.71;1274.27,412.71;1274.27,0)</value>
    </values>
   </item>
  </items>

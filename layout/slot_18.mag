@@ -1,7 +1,7 @@
 magic
 tech gf180mcuD
 magscale 1 10
-timestamp 1796305402
+timestamp 1796338640
 << checkpaint >>
 rect 240800 81790 254400 82100
 rect 240800 72500 256850 81790
@@ -1321,4 +1321,6 @@ rlabel metal5 254388 50229 254850 70597 0 vdd_5v0
 port 51 nsew
 rlabel metal5 254388 22681 254850 28681 0 vss_3v3
 port 52 nsew
+<< properties >>
+string FIXED_BBOX 0 0 254854 82542
 << end >>
