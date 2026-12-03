@@ -65,10 +65,52 @@ PIN = {p["name"]: p for p in PINS}
 CONNECT = {"VIN": "vdd_5v0", "VSS": "vss_5v0", "EN": "enable", "VREF": "vbias",
            "VOUT": "s18_an[1]", "FB_BUF": "s18_an[0]", "EAOUT_BUF": "analog_bus0"}
 
+
+
+def _block():
+    """Geometry of the routed block (ldo_v2.gds, own coordinates): outline, the metal5 rails
+    and VOUT bus, and the metal of the pins the slot wiring lands on."""
+    import klayout.db as db
+    ly = db.Layout()
+    ly.read(str(HERE / f"{BLOCK}.gds"))
+    top = ly.cell(BLOCK)
+    d = ly.dbu
+
+    def shapes(layer):
+        return db.Region(top.begin_shapes_rec(ly.find_layer(layer, 0))).merged()
+
+    def label(name, layer):
+        for s in top.shapes(ly.find_layer(layer, 10)).each():
+            if s.is_text() and s.text_string == name:
+                return s.text_dpos
+        raise KeyError(name)
+
+    def under(name, layer):                    # bbox of the metal under a pin label
+        p = label(name, layer)
+        pt = db.Point(round(p.x / d), round(p.y / d))
+        b = next(x.bbox() for x in shapes(layer).each() if x.bbox().contains(pt))
+        return b.left * d, b.bottom * d, b.right * d, b.top * d
+
+    b = top.dbbox()
+    return {"bbox": (b.left, b.bottom, b.right, b.top),
+            "vss": under("VSS", 81), "vin": under("VIN", 81), "vout": under("VOUT", 46),
+            "vout_bus": next((x.bbox().left * d, x.bbox().bottom * d, x.bbox().right * d, x.bbox().top * d)
+                             for x in shapes(81).each()
+                             if x.bbox().contains(db.Point(round(label("VOUT", 46).x / d) - 500,
+                                                           round(label("VOUT", 46).y / d)))),
+            "en": under("EN", 42), "vref": under("VREF", 42),
+            "fb_buf_y": label("FB_BUF", 46).y, "eaout_buf_y": label("EAOUT_BUF", 46).y}
+
+
+BLK = _block()
 # block placement: mirrored left-right; block x' = MX - x, y' = y + OY
-BBOX = (0.81, -8.39, 184.89, 112.965)          # ldo_v2 bounding box (own coordinates)
+BBOX = BLK["bbox"]                             # ldo_v2 bounding box (own coordinates)
 OX, OY = 13.2, 40.0
-MX = OX + BBOX[0] + BBOX[2]                    # 198.9
+MX = OX + BBOX[0] + BBOX[2]
+BRE = MX - BBOX[0]                             # the block's right edge in the slot
+
+
+VR_X = MX - (BLK["vref"][0] + BLK["vref"][2]) / 2   # VREF leaves the block's top edge here (slot x)
 
 
 def bx(x):
@@ -79,14 +121,14 @@ def bx(x):
 TW, TH = 39.55, 47.09
 VSS_STRAP = (-19.6, -17.2)                     # metal4 strap x range (tile coordinates)
 VIN_STRAP = (13.6, 16.3)
-LOWER = dict(x0=215.0, y0=5.0, nx=26, ny=3)    # right of the block, below the channel
+LOWER = dict(x0=BRE + 16.9, y0=5.0, nx=26, ny=3)    # right of the block, below the channel
 UPPER = dict(x0=14.0, y0=214.0, nx=31, ny=4)   # above the channel
 CH_LO, CH_HI = 165.0, 212.0                    # signal channel (metal4 VSS plane)
 FIELD_X1 = 1262.0                              # right end of the VIN sheet / decap fields
 VIN_SHEET_Y = (145.575, 352.985)               # bottom = the block's VIN rail, top = vdd_5v0 pin
 VSS_BOT = (2.0, 25.0)
 VSS_TOP = (372.5, 400.5)
-VREF_GAP = 24.0                                # first stripe above the block starts right of VREF's metal4 jump
+VREF_GAP = VR_X + 2.0                          # first stripe above the block starts right of VREF's metal4 jump
 
 
 def _stripes(ya, yb, hmax=28.0, gap=3.0):
@@ -97,11 +139,12 @@ def _stripes(ya, yb, hmax=28.0, gap=3.0):
 
 # VIN metal5: the block's VIN rail extended right (6 um), then stripes from above the block
 # (clear of its VOUT sense line) up to the vdd_5v0 pin
-VIN_STRIPES = [(145.575, 151.575)] + _stripes(154.5, 352.985)
+VIN_STRIPES = [(BLK["vin"][1] + OY, BLK["vin"][3] + OY)] + _stripes(BBOX[3] + OY + 1.5, 352.985)
 # channel tracks (metal3): y of each signal, chosen to run straight into its pin
 Y_EN, Y_VREF, Y_FB, Y_EA = 172.86, 178.225, 190.0, 204.8
-GUARDS = [(168.5, 22.0), (175.55, 22.0), (184.0, 10.0), (197.4, 10.0), (209.5, 10.0)]  # (y, x start)
-X_LANE = {"FB_BUF": 201.0, "EN": 204.0, "EAOUT_BUF": 207.0}   # metal2 risers right of the block
+GUARDS = [(168.5, VR_X + 1.5), (175.55, VR_X + 1.5), (184.0, 10.0), (197.4, 10.0), (209.5, 10.0)]  # (y, x start):
+# the two guards below the VREF track start right of VREF's riser
+X_LANE = {"FB_BUF": BRE + 3.0, "EN": BRE + 6.0, "EAOUT_BUF": BRE + 9.0}   # metal2 risers right of the block
 
 
 def tiles(f):
@@ -170,7 +213,8 @@ def route():
 
     # ---- VOUT: block VOUT bus (metal5, left edge after mirroring) -> s18_an[1]
     an1 = PIN["s18_an[1]"]["box"]
-    vb = (bx(184.89), 98.575 + OY, bx(85.66), 104.575 + OY)        # VOUT bus, slot coordinates
+    v = BLK["vout_bus"]
+    vb = (bx(v[2]), v[1] + OY, bx(v[0]), v[3] + OY)                # VOUT bus, slot coordinates
     P.rect("metal5", 3.0, vb[1], vb[0] + 1.0, vb[3])
     P.rect("metal5", 3.0, 84.0, 13.0, vb[3])
     P.rect("metal4", 3.0, 84.0, 13.0, 122.0)
@@ -182,9 +226,10 @@ def route():
     # (metal5 wider than 30 um in both directions would need slots: MSLOT5.1; every metal5
     #  area here is a stripe or comb of at most 28 um)
     P.rect("metal5", 14.0, VSS_BOT[0], FIELD_X1, VSS_BOT[1])
-    x = bx(184.89) + 0.5
-    while x + 20.0 <= bx(1.0):                                      # teeth up onto the block's VSS rail
-        P.rect("metal5", x, VSS_BOT[0], x + 20.0, -7.2 + OY + 0.2)
+    vss = BLK["vss"]
+    x = bx(vss[2]) + 0.5
+    while x + 20.0 <= bx(vss[0]):                                   # teeth up onto the block's VSS rail
+        P.rect("metal5", x, VSS_BOT[0], x + 20.0, vss[1] + OY + 0.2)
         x += 23.0
     P.rect("metal5", 14.0, VSS_TOP[0], FIELD_X1, VSS_TOP[1])
     vss = PIN["vss_5v0"]["box"]
@@ -192,7 +237,7 @@ def route():
 
     # ---- VIN: the metal5 sheet from the block's VIN rail up to the vdd_5v0 pin
     for i, (ya, yb) in enumerate(VIN_STRIPES):
-        xa = bx(1.0) - 0.9 if i == 0 else (VREF_GAP if i == 1 else 14.0)
+        xa = bx(BLK["vin"][0]) - 0.9 if i == 0 else (VREF_GAP if i == 1 else 14.0)
         P.rect("metal5", xa, ya, FIELD_X1, yb)
     for x in range(240, int(FIELD_X1) - 10, 100):                 # 10 um bars join the stripes
         P.rect("metal5", x, VIN_STRIPES[1][0], x + 10.0, VIN_STRIPES[-1][1])
@@ -201,10 +246,11 @@ def route():
 
     # ---- channel: VSS metal4 plane (+ over the block top and the riser lane)
     P.rect("metal4", 3.0, CH_LO, 1268.0, CH_HI)
-    vr_x = (bx(178.49) + bx(178.11)) / 2
-    P.rect("metal4", 3.0, 153.6, vr_x - 1.6, CH_LO)
-    P.rect("metal4", vr_x + 1.6, 153.6, 214.5, CH_LO)
-    P.rect("metal4", 198.6, 140.0, 214.5, CH_LO)
+    vr_x = (bx(BLK["vref"][2]) + bx(BLK["vref"][0])) / 2
+    y_sh = BBOX[3] + OY + 0.6
+    P.rect("metal4", 3.0, y_sh, vr_x - 1.6, CH_LO)
+    P.rect("metal4", vr_x + 1.6, y_sh, BRE + 16.4, CH_LO)
+    P.rect("metal4", BRE + 0.5, 140.0, BRE + 16.4, CH_LO)
     for y, x0 in GUARDS:                                            # VSS guard tracks, metal3
         P.h("metal3", y, x0, 1268.0, w=1.0)
         x = x0 + 2.0
@@ -213,8 +259,8 @@ def route():
             x += 20.0
     edge = SX - 0.02
     # EN: block pin (bottom) -> down, right under the block -> riser -> track -> enable
-    en_x = (bx(106.23) + bx(105.73)) / 2
-    P.v("metal3", en_x, 31.61 + 0.5, 28.0, w=0.5)                  # short metal3 stub, then metal4
+    en_x = (bx(BLK["en"][2]) + bx(BLK["en"][0])) / 2
+    P.v("metal3", en_x, BLK["en"][1] + OY + 0.5, 28.0, w=0.5)                  # short metal3 stub, then metal4
     P.via(3, 4, en_x, 28.0)                                        # (antenna: the long metal3 track
     P.h("metal4", 28.0, en_x, X_LANE["EN"], w=0.5)                 #  joins the gate only through metal4)
     P.via(2, 4, X_LANE["EN"], 28.0)
@@ -224,17 +270,17 @@ def route():
     en = PIN["enable"]["box"]
     P.rect("metal3", 1267.75, en[1], edge, en[3])                  # pin-width end (clk / reset are 0.3 um away)
     # VREF: block pin (top) straight up into its track -> vbias
-    vr_x = (bx(178.49) + bx(178.11)) / 2
-    P.v("metal3", vr_x, 112.765 + OY - 0.3, 155.3)                 # block pin ... metal4 jump ... track:
+    vr_x = (bx(BLK["vref"][2]) + bx(BLK["vref"][0])) / 2
+    P.v("metal3", vr_x, BLK["vref"][3] + OY - 0.3, 155.3)                 # block pin ... metal4 jump ... track:
     P.via(3, 4, vr_x, 155.3)                                       # the long metal3 track is not on the
     P.v("metal4", vr_x, 155.3, 162.5)                              # input-pair gates while metal3 is
     P.via(3, 4, vr_x, 162.5)                                       # etched (antenna rule ANT.16)
     P.v("metal3", vr_x, 162.5, Y_VREF)
     P.h("metal3", Y_VREF, vr_x, edge - 0.25, w=0.5)
     # FB_BUF / EAOUT_BUF: block metal4 stubs (right edge) -> metal2 risers -> tracks
-    for net, y_stub, y_trk in (("FB_BUF", 62.82, Y_FB), ("EAOUT_BUF", 62.12, Y_EA)):
+    for net, y_stub, y_trk in (("FB_BUF", BLK["fb_buf_y"] + OY, Y_FB), ("EAOUT_BUF", BLK["eaout_buf_y"] + OY, Y_EA)):
         xr = X_LANE[net]
-        P.h("metal4", y_stub, bx(0.81) - 0.2, xr)
+        P.h("metal4", y_stub, BRE - 0.2, xr)
         P.via(2, 4, xr, y_stub)
         P.v("metal2", xr, y_stub, y_trk)
         P.via(2, 3, xr, y_trk)
@@ -341,7 +387,8 @@ def lvs():
     subprocess.run([bl.NETGEN, "-batch", "lvs", f"{TOP}_lvs.spice {TOP}", f"{SCH_OUT} {TOP}",
                     bl.NETGEN_SETUP, f"{TOP}.out"], cwd=HERE / "lvs", capture_output=True, text=True)
     res = (HERE / "lvs" / f"{TOP}.out").read_text()
-    ok = "Circuits match uniquely" in res or "Netlists match uniquely" in res
+    ok = ("Circuits match uniquely" in res or "Netlists match uniquely" in res) \
+        and "property errors" not in res.lower()
     return n, ok, [l.strip() for l in res.splitlines() if "match" in l.lower()][-3:]
 
 
@@ -373,6 +420,8 @@ def main():
         real = drc()
         report_summary.drc_errors(HERE / "lvs" / f"{TOP}.lyrdb", HERE / "lvs" / f"{TOP}_drc_errors.txt")
         print("KLayout DRC:", "clean" if not real else real)
+        n = report_summary.magic_drc(bl.MAGIC, bl.RC, GDS_OUT, TOP, HERE / "lvs" / f"{TOP}_magic_drc.txt")
+        print("magic DRC:", "clean" if n == 0 else f"{n} flagged area(s), see lvs/{TOP}_magic_drc.txt")
 
 
 if __name__ == "__main__":

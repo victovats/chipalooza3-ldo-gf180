@@ -25,7 +25,7 @@ rect 3950 -3913 4038 3913
 rect 3950 3913 4038 3923
 rect 3950 -3923 4038 -3913
 << properties >>
-string FIXED_BBOX -4100 -3980 3860 3980
+string FIXED_BBOX -4100 -3980 4100 3980
 string gencell cap_mim_2p0fF
 string library gf180mcu
 string parameters w 38.6 l 38.6 val 40.337k carea 25.00 cperi 20.00 class capacitor nx 1 ny 1 dummy 0 square 0 lmin 5.00 wmin 5.00 lmax 100.0 wmax 100.0 dc 0 bconnect 1 tconnect 1

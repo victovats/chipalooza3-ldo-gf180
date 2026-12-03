@@ -78,12 +78,22 @@ RES, CAP = "gf180mcu::ppolyf_u_1k_6p0", "gf180mcu::cap_mim_2p0fF"
 # magic extracts a snake resistor shorter than its drawn length: each bend
 # counts BEND_LOSS[w] um less. Segment length is lengthened to compensate so
 # the extracted r_length matches the schematic, then snapped to the 5 nm grid.
-BEND_LOSS = {1: 0.5725, 2: 1.549}
+# Snake legs are spaced RES_SPACING = 0.56 um (the generator's default is the 0.4 um
+# resistor-to-resistor rule): with 0.4 um the first leg's contact head sits 0.46 um from
+# the bend of legs 2-3, which magic's PRES/LRES.4 (0.6 um to non-resistor poly) flags.
+# 0.56 um is the window where both checks pass: >= 0.56 clears PRES/LRES.4 (magic), and
+# <= 0.56 keeps the legs' salicide-block (SAB) regions merged (0.58 / 0.6 leave a sliver
+# gap that breaks SB.2, 0.42 um SAB spacing, in the KLayout deck).
+# At 0.56 um spacing the extracted length is nx * l - BEND_LOSS * (nx - 1) - END_LOSS,
+# fitted to magic extractions of a 20-leg and a 30-leg 1 um resistor.
+RES_SPACING = 0.56
+BEND_LOSS = {1: 0.44, 2: 1.549}
+END_LOSS = {1: -0.44, 2: 0.0}
 
 
 def res(w, total_l, nx):
-    seg = (total_l + BEND_LOSS[w] * (nx - 1)) / nx
-    return RES, f"w {w} l {round(seg / 0.005) * 0.005:.3f} nx {nx} snake 1"
+    seg = (total_l + BEND_LOSS[w] * (nx - 1) + END_LOSS[w]) / nx
+    return RES, f"w {w} l {round(seg / 0.005) * 0.005:.3f} nx {nx} snake 1 res_spacing {RES_SPACING}"
 
 
 def fet(t, w, l, nf=1, stubs=None, mult=1):
@@ -323,6 +333,19 @@ def gen_devices():
         for f in MAG.glob("hold*.mag"):
             f.unlink()
         (MAG / "_gen.tcl").unlink()
+
+    # The MIM cap generator writes a FIXED_BBOX that stops short of its own right edge
+    # (the bottom-plate metal4 / via4 column). magic only joins a parent's wiring to a cell
+    # inside that box, so a connection to the plate's right margin would extract as open:
+    # reset the property to the cell's real extent.
+    for key, cell in cache.items():
+        if key.startswith(CAP):
+            f = MAG / f"{cell}.mag"
+            rects, props = parse_mag(f)
+            bb = bbox([r for v in rects.values() for r in v])
+            text = f.read_text()
+            text = re.sub(r"(?m)^string FIXED_BBOX .*$", f"string FIXED_BBOX {' '.join(map(str, bb))}", text)
+            f.write_text(text)
 
     # drop cells no longer used
     used = set(gl_specs) | pdk_keys

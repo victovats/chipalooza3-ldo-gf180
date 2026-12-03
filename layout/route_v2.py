@@ -163,12 +163,28 @@ def route():
     x_vs = (mp_r + cc_r) / 2             # VOUT strap: strip right of the pass device, over Cc's plate edge
     x_vr = mp_r + 0.85                   # VREF riser, between the pass device and the VOUT strap
 
-    # VOUT: PMOS top pin -> track -> strap (metal4, lands on Cc's metal4 bottom plate)
+    # VOUT: PMOS top pin -> track -> strap (metal4) -> Cc's bottom plate.
+    # The strap stops 1.25 um above Cc's metal4 bottom plate and reaches the plate from below:
+    # metal3 under the plate's right margin (between the top plate and the cell's via4
+    # column, >= 0.6 um from the top plate) with a via3 up into the plate, and a via3 up into
+    # the strap. If the strap touched the plate on metal4, magic would count the whole strap as
+    # bottom plate (its MIMTM.1/.2 checks take all metal4 joined to the plate). (magic does
+    # not join parent metal5 to the cap cell's own via4 column, so that route is not used.)
     x, y = top_pin["VOUT"]
     P.v("metal3", x, y, y_vout)
     P.via(3, 4, x, y_vout)
     P.h("metal4", y_vout, x, x_vs)
-    P.v("metal4", x_vs, cc_t - 0.5, mp_t + 1.0, w=PSTRAP)   # leaves the plate at a right angle
+    P.v("metal4", x_vs, cc_t + 1.25 + PSTRAP / 2, mp_t + 1.0, w=PSTRAP)
+    top_r = max(r[2] for r in mag("Cc")["mimcap"])          # top plate's right edge
+    col_l = mag("Cc")["via4"][0][0]                         # the cell's via4 column (left edge)
+    xm0, xm1 = top_r + 0.30, col_l - 0.05                   # metal3 under the plate margin
+    assert col_l - top_r >= 1.0, "no room for the bottom-plate via3"
+    ys0, ys1 = cc_t + 1.6, cc_t + 2.2                       # under the strap, below the VOUT track
+    P.rect("metal3", xm0, cc_t - 8.0, xm1, ys1)
+    P.rect("metal3", x_vs - 0.5, ys0, xm1, ys1)
+    # into the plate: >= 0.6 um from the top plate (magic's MIMTM.3 wants plain metal4 there)
+    P.rect("via3", top_r + 0.62, cc_t - 7.5, top_r + 0.92, cc_t - 1.5)
+    P.rect("via3", x_vs - 0.4, ys0 + 0.1, min(x_vs + 0.4, xm0 - 0.1), ys1 - 0.1)   # into the strap
     P.label("VOUT", "metal4", x_vs, mp_t)
 
     # EAOUT: straight up into the pass-device gate bar, and across to Cc's top plate
@@ -494,8 +510,10 @@ def write(P):
         t += [f"box values {bl.um(x)} {bl.um(y)} {bl.um(x)} {bl.um(y)}", f"label {net} c {layer}",
               f"port make {i}"]
     t += ["select top cell", "save", f"gds write {TOP}.gds",
-          "extract unique",            # same-name labels on unconnected metal get distinct names:
-          "extract all", "ext2spice lvs",   # no connection by label name alone "ext2spice hierarchy off", f"ext2spice -o lvs/{TOP}_lay.spice",
+          # extract unique: same-name labels on unconnected metal get distinct names
+          # (no connection by label name alone)
+          "extract unique", "extract all", "ext2spice lvs", "ext2spice hierarchy off",
+          f"ext2spice -o lvs/{TOP}_lay.spice",
           "quit -noprompt"]
     (HERE / "_route.tcl").write_text("\n".join(t) + "\n")
     p = subprocess.run([bl.MAGIC, "-dnull", "-noconsole", "-rcfile", bl.RC, "_route.tcl"], cwd=HERE,
@@ -503,6 +521,9 @@ def write(P):
     (HERE / "_route.tcl").unlink()
     if not (HERE / f"{TOP}.gds").exists():
         sys.exit(p.stdout[-2000:] + p.stderr[-2000:])
+    lay = HERE / "lvs" / f"{TOP}_lay.spice"
+    if not lay.exists() or lay.stat().st_mtime < (HERE / f"{TOP}.gds").stat().st_mtime - 60:
+        sys.exit(f"{lay} was not rewritten by this run (stale LVS netlist)")
 
 
 def drc():
@@ -561,7 +582,8 @@ def lvs():
     p = subprocess.run([bl.NETGEN, "-batch", "lvs", f"{TOP}_lvs.spice {TOP}", f"{bl.SCH_NETLIST} ldo",
                         bl.NETGEN_SETUP, f"{TOP}.out"], cwd=HERE / "lvs", capture_output=True, text=True)
     res = (HERE / "lvs" / f"{TOP}.out").read_text()
-    ok = "Circuits match uniquely" in res or "Netlists match uniquely" in res
+    ok = ("Circuits match uniquely" in res or "Netlists match uniquely" in res) \
+        and "property errors" not in res.lower()
     tail = [l.strip() for l in res.splitlines() if "match" in l.lower()][-3:]
     return n, ok, tail
 
@@ -578,6 +600,8 @@ def main():
     real = drc()
     print("KLayout DRC:", "clean" if not real else real)
     report_summary.drc_errors(HERE / "lvs" / f"{TOP}.lyrdb", HERE / "lvs" / f"{TOP}_drc_errors.txt")
+    nm = report_summary.magic_drc(bl.MAGIC, bl.RC, HERE / f"{TOP}.gds", TOP, HERE / "lvs" / f"{TOP}_magic_drc.txt")
+    print("magic DRC:", "clean" if nm == 0 else f"{nm} flagged area(s), see lvs/{TOP}_magic_drc.txt")
     n, ok, tail = lvs()
     report_summary.lvs_result(HERE / "lvs" / f"{TOP}.out", HERE / "lvs" / f"{TOP}_lvs_result.txt", n,
                               "Extracted with 'extract unique': same-name labels count as one net only "

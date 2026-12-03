@@ -1,0 +1,4 @@
+magic DRC: slot_18.gds / slot_18 (style drc(full), the full magic deck)
+
+RESULT: clean
+

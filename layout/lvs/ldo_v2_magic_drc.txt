@@ -1,0 +1,4 @@
+magic DRC: ldo_v2.gds / ldo_v2 (style drc(full), the full magic deck)
+
+RESULT: clean
+

@@ -241,8 +241,8 @@ X252 R1R2/m1_442_4985# FB VSS ppolyf_u_1k_6p0 r_width=2u r_length=49.33u
 X253 R1R2/m1_922_4985# R1R2/m1_1882_n5053# VSS ppolyf_u_1k_6p0 r_width=2u r_length=49.33u
 X254 R1R2/m1_442_4985# R1R2/m1_n518_n5053# VSS ppolyf_u_1k_6p0 r_width=2u r_length=49.33u
 X255 R1R2/m1_922_4985# R1R2/m1_n38_n5053# VSS ppolyf_u_1k_6p0 r_width=2u r_length=49.33u
-X256 VIN_BIAS m1_704_5244# VSS ppolyf_u_1k_6p0 r_width=1u r_length=1.94384m
-X257 m1_704_5244# v2_pmos_core/ENB_5V VSS VSS nfet_05v0 ad=0.6p pd=3.2u as=0.6p ps=3.2u w=1u l=0.6u
+X256 VIN_BIAS m1_704_5258# VSS ppolyf_u_1k_6p0 r_width=1u r_length=1.94428m
+X257 m1_704_5258# v2_pmos_core/ENB_5V VSS VSS nfet_05v0 ad=0.6p pd=3.2u as=0.6p ps=3.2u w=1u l=0.6u
 X258 v2_pmos_core/a_n2200_394# v2_pmos_core/EAREF v2_pmos_core/EAREF VIN pfet_06v0 ad=0.35p pd=1.81u as=0.35p ps=1.81u w=1.25u l=0.55u
 X260 VIN VSS v2_pmos_core/ENB_5V VIN pfet_06v0 ad=0.6p pd=3.2u as=0.6p ps=3.2u w=1u l=40u
 X262 v2_pmos_core/a_n2200_1734# v2_pmos_core/EAREF EAOUT VIN pfet_06v0 ad=0.35p pd=1.81u as=0.35p ps=1.81u w=1.25u l=0.55u
@@ -264,13 +264,13 @@ X285 EAOUT v2_pmos_core/EAREF v2_pmos_core/a_n2200_1734# VIN pfet_06v0 ad=0.35p 
 X288 VIN v2_pmos_core/ENB_5V VIN_BIAS VIN pfet_06v0 ad=3p pd=11.2u as=1.4p ps=5.56u w=5u l=0.6u
 X290 VIN v2_pmos_core/a_n2200_394# v2_pmos_core/a_n2200_1734# VIN pfet_06v0 ad=0.7p pd=3.06u as=0.7p ps=3.06u w=2.5u l=3u
 X291 v2_pmos_core/a_n2200_394# v2_pmos_core/EAREF v2_pmos_core/EAREF VIN pfet_06v0 ad=0.35p pd=1.81u as=0.35p ps=1.81u w=1.25u l=0.55u
-X294 EAOUT_BUF m1_704_5244# VSS VSS nfet_05v0 ad=1.5p pd=6.2u as=1.5p ps=6.2u w=2.5u l=0.6u
-X295 m1_704_5244# m1_704_5244# VSS VSS nfet_05v0 ad=1.5p pd=6.2u as=1.5p ps=6.2u w=2.5u l=0.6u
-X296 EAOUT_BUF m1_704_5244# VSS VSS nfet_05v0 ad=1.5p pd=6.2u as=1.5p ps=6.2u w=2.5u l=0.6u
-X298 FB_BUF m1_704_5244# VSS VSS nfet_05v0 ad=1.5p pd=6.2u as=1.5p ps=6.2u w=2.5u l=0.6u
-X299 m1_704_5244# m1_704_5244# VSS VSS nfet_05v0 ad=1.5p pd=6.2u as=1.5p ps=6.2u w=2.5u l=0.6u
-X300 FB_BUF m1_704_5244# VSS VSS nfet_05v0 ad=1.5p pd=6.2u as=1.5p ps=6.2u w=2.5u l=0.6u
-X301 VIN_BIAS IREF VSS ppolyf_u_1k_6p0 r_width=1u r_length=0.19609m
+X294 EAOUT_BUF m1_704_5258# VSS VSS nfet_05v0 ad=1.5p pd=6.2u as=1.5p ps=6.2u w=2.5u l=0.6u
+X295 m1_704_5258# m1_704_5258# VSS VSS nfet_05v0 ad=1.5p pd=6.2u as=1.5p ps=6.2u w=2.5u l=0.6u
+X296 EAOUT_BUF m1_704_5258# VSS VSS nfet_05v0 ad=1.5p pd=6.2u as=1.5p ps=6.2u w=2.5u l=0.6u
+X298 FB_BUF m1_704_5258# VSS VSS nfet_05v0 ad=1.5p pd=6.2u as=1.5p ps=6.2u w=2.5u l=0.6u
+X299 m1_704_5258# m1_704_5258# VSS VSS nfet_05v0 ad=1.5p pd=6.2u as=1.5p ps=6.2u w=2.5u l=0.6u
+X300 FB_BUF m1_704_5258# VSS VSS nfet_05v0 ad=1.5p pd=6.2u as=1.5p ps=6.2u w=2.5u l=0.6u
+X301 VIN_BIAS IREF VSS ppolyf_u_1k_6p0 r_width=1u r_length=0.19428m
 X302 VIN FB FB_BUF VSS nfet_05v0 ad=0.18974n pd=0.9822m as=6p ps=23.6u w=5u l=0.6u
 X303 EAOUT VOUT cap_mim_2f0_m4m5_noshield c_width=27.35u c_length=54.5u
 .ends

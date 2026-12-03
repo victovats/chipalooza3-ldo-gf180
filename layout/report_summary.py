@@ -65,3 +65,26 @@ def lvs_result(report, out, dummies, extra=""):
     lines += [f"Full netgen report: {report.name}"]
     out.write_text("\n".join(lines) + "\n")
     return ok
+
+
+def magic_drc(magic, rc, gds, cell, out):
+    """magic's full DRC deck (style drc(full), the one the wafer.space precheck runs, non-blocking
+    there) on <gds>/<cell>; writes every flag to <out>. Returns the number of flagged areas."""
+    import subprocess
+    tcl = out.with_suffix(".tcl")
+    tcl.write_text("\n".join([f"gds read {gds}", f"load {cell}", "select top cell",
+                               "drc style drc(full)", "drc check", "drc catchup",
+                               'puts "TOTAL [drc list count total]"', "set r [drc listall why]",
+                               'foreach {why boxes} $r { foreach b $boxes { puts "BOX $why :: $b" } }',
+                               "quit -noprompt"]) + "\n")
+    p = subprocess.run([magic, "-dnull", "-noconsole", "-rcfile", rc, str(tcl)], cwd=out.parent,
+                       stdin=subprocess.DEVNULL, capture_output=True, text=True)
+    tcl.unlink()
+    total = next((int(l.split()[1]) for l in p.stdout.splitlines() if l.startswith("TOTAL ")), None)
+    boxes = [l[4:] for l in p.stdout.splitlines() if l.startswith("BOX ")]
+    lines = [f"magic DRC: {gds.name} / {cell} (style drc(full), the full magic deck)", "",
+             f"RESULT: {'clean' if total == 0 and not boxes else f'{len(boxes)} flagged area(s)'}", ""]
+    lines += [f"  {b}" for b in boxes]
+    out.write_text("\n".join(lines) + "\n")
+    return len(boxes) if total is not None else -1
+
