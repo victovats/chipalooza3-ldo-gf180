@@ -79,7 +79,7 @@ Circuit 1: ldo_v2                          |Circuit 2: ldo
 -------------------------------------------|-------------------------------------------
 nfet_05v0 (20->11)                         |nfet_05v0 (11)                             
 pfet_06v0 (231->9)                         |pfet_06v0 (15->9)                          
-nfet_06v0 (13->4)                          |nfet_06v0 (4)                              
+nfet_06v0 (13->4)                          |nfet_06v0 (7->4)                           
 ppolyf_u_1k_6p0 (13->4)                    |ppolyf_u_1k_6p0 (4)                        
 cap_mim_2f0_m4m5_noshield (1)              |cap_mim_2f0fF (1)                          
 Number of devices: 29                      |Number of devices: 29                      

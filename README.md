@@ -103,6 +103,7 @@ discharged to 0V by the feedback divider and the block draws only leakage from
 | `RrefEA` (bias for both test buffers, mirrored by `MBIASFB` / `MBIASEA`) | 2 MOhm | `ppolyf_u_1k_6p0` | 1 x 1944.26 um |
 | `R1` / `R2` (feedback divider) | 175 / 100 kOhm | `ppolyf_u_1k_6p0` | 2 x 345.30 / 2 x 197.24 um |
 | `Cc` (Miller compensation) | 3.0 pF | `cap_mim_2f0fF` | 27.35 x 54.5 um |
+| `MCDEC` (`VIN` decap, gate = `VIN`, S/D/B = `VSS`) | 2.9 pF | `nfet_06v0` | 4 x (38 x 9 um) |
 
 `R1` and `R2` use the same resistor type and width, so their ratio (which sets
 `VOUT`) is independent of sheet-resistance and width variation and temperature.
