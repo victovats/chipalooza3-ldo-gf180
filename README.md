@@ -189,7 +189,6 @@ in this repository or in the PDK via `$PDK_ROOT`.
 | Item | Status |
 |---|---|
 | Harness integration | Done: slot 18, `gds/slot_18.gds`; DRC (KLayout + magic) and LVS clean; integrated into the harness locally |
-| Fill exclusion | Open: no fill-blocking markers over the input pair, `Cc`, `R1`/`R2` yet |
 | Quiescent current | 87 uA worst corner vs 100 uA limit (13% margin) |
 | Large `VOUT` capacitance | 50 pF: phase margin 26° at no load (worst corner); needs a minimum load |
 | Fast load steps | 0→10 mA in 1 us: −249 / +343 mV; ns edges need external decoupling |
