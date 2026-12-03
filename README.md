@@ -30,13 +30,13 @@ Provides a locally-regulated, low-noise 3.3V rail, isolated from the noise on th
 | Parameter | Min | Typ | Max |
 |---|---|---|---|
 | Input voltage (`VIN`) | 4.5V | 5.0V | 5.5V |
-| Output voltage (`VOUT`) | 3.201V | 3.3V | 3.399V |
-| Dropout voltage | — | — | 300 mV |
+| Output voltage (`VOUT`, 5 mA) | 3.201V | 3.3V | 3.399V |
+| Dropout voltage (10 mA) | — | — | 300 mV |
 | Load current | 0 mA | — | 10 mA |
-| Quiescent current | — | — | 100 µA |
-| Line regulation (ΔVOUT) | — | — | 1% |
-| Load regulation (ΔVOUT) | — | — | 1% |
-| PSRR (low frequency) | 40 dB | — | — |
+| Quiescent current (no load) | — | — | 100 µA |
+| Line regulation (ΔVOUT, `VIN` 4.5→5.5V, 5 mA) | — | — | 1% |
+| Load regulation (ΔVOUT, 0→10 mA, `VIN` 5.0V) | — | — | 1% |
+| PSRR (100 Hz, 5 mA) | 40 dB | — | — |
 
 *Specifications are subject to change upon further circuit design :)*
 
@@ -107,39 +107,27 @@ discharged to 0V by the feedback divider and the block draws only leakage from
 `R1` and `R2` use the same resistor type and width, so their ratio (which sets
 `VOUT`) is independent of sheet-resistance and width variation and temperature.
 
-## 7. Simulation Results (schematic and final layout)
+## 7. Simulation Results
 
-Typical corner, 27 C, `VIN` = 5.0V, `VREF` = 1.2V, `EN` = 3.3V; the value in
-brackets is the worst of 45 process/temperature corners. "Schematic" is the
-pre-layout circuit; "Final layout" is the v2 layout's RC-extracted netlist (every
-wire's resistance and capacitance included) run through the same testbenches.
-Full results, plots and corner tables:
-[`simulations/results/summary.md`](simulations/results/summary.md) (schematic) and
-[`simulations/results_v2_pex_rc/summary.md`](simulations/results_v2_pex_rc/summary.md)
-(final layout).
+Typical corner (27 C, `VIN` 5.0V, `VREF` 1.2V, ideal current-sink load ∥ 2 pF); worst of
+45 process/temperature corners in brackets. Layout = RC-extracted final layout.
+Details: [schematic](simulations/results/summary.md), [layout](simulations/results_v2_pex_rc/summary.md).
 
-All testbenches drive the LDO with ideal sources: `VIN` and `VREF` are ideal
-voltage sources, `EN` is an ideal 3.3V source, and `VOUT` is loaded by an ideal
-DC current sink to ground (or a 660 Ohm resistor for the `EN` tests, so `VOUT`
-can rest at 0V when off) in parallel with a 2 pF capacitor. Every plot in
-`simulations/results/` carries a "Test conditions" panel with the exact load,
-sweep and metric used.
-
-| Parameter | Spec | How it is tested | Schematic | Final layout (v2, RC-extracted) |
+| Parameter | Condition | Spec | Schematic | Layout |
 |---|---|---|---|---|
-| Output voltage | 3.201V - 3.399V | DC, 5 mA current-sink load | 3.309V (3.308 - 3.312V) | 3.309V (3.308 - 3.312V) |
-| Dropout voltage | max 300 mV | DC sweep `VIN` 3.3 -> 5.5V, 10 mA current-sink load | 152 mV (262 mV) | 162 mV (273 mV) |
-| Quiescent current | max 100 uA | DC operating point, no load (0 mA) | 60 uA (87 uA) | 60 uA (87 uA) |
-| Line regulation | max 1% | DC sweep `VIN` 4.5 -> 5.5V, 5 mA current-sink load | 0.042% (0.085%) | 0.042% (0.084%) |
-| Load regulation | max 1% | DC sweep of current-sink load 0 -> 10 mA, `VIN` = 5.0V | 0.269% (0.74%) | 0.271% (0.75%) |
-| PSRR (low frequency) | min 40 dB | AC small-signal on `VIN`, 5 mA current-sink load | 59 dB at 100 Hz (53 dB) | 59 dB at 100 Hz (53 dB) |
-| Shutdown current | - | DC operating point, `EN` = 0V, no load | 0.19 nA (3.3 nA) | 1.3 nA (4.5 nA) |
-| Phase margin, 2 pF load | - | Loop gain, loads 0 - 10 mA, MOS corners, -40/27/110 C | 70.6 deg worst | 64.4 deg worst |
+| Output voltage | 5 mA | 3.201 - 3.399V | 3.309V (3.308 - 3.312) | 3.309V (3.308 - 3.312) |
+| Dropout | 10 mA | ≤ 300 mV | 152 mV (262) | 167 mV (276) |
+| Quiescent current | no load | ≤ 100 µA | 60 µA (87) | 60 µA (87) |
+| Line regulation | `VIN` 4.5→5.5V, 5 mA | ≤ 1% | 0.042% (0.085) | 0.042% (0.084) |
+| Load regulation | 0→10 mA | ≤ 1% | 0.27% (0.74) | 0.27% (0.76) |
+| PSRR | 100 Hz, 5 mA | ≥ 40 dB | 59 dB (52.6) | 59 dB (52.7) |
+| Load step | 0→10 mA in 1 µs | — | −212 / +313 mV | −249 / +343 mV |
+| Line step | 5.0→4.5V in 1 µs | — | −54 / +52 mV | −58 / +55 mV |
+| EN turn-on | to 3.2V | — | 1.66 µs | 1.72 µs |
+| Shutdown current | `EN` = 0V | — | 0.19 nA (3.3) | 1.3 nA (4.5) |
+| Phase margin (worst) | 2 pF, 0 - 10 mA | — | 70.6° | 64.3° |
 
-All specs pass in every corner, both before and after layout. Worst corners:
-dropout at slow MOS / slow resistors / 110 C; quiescent current and load
-regulation at fast MOS / fast resistors / 110 C; shutdown current at fast MOS /
-110 C (leakage); phase margin at fs / 110 C / no load.
+All specs pass in every corner, before and after layout.
 
 ## 8. Repository Layout
 
@@ -160,8 +148,6 @@ regulation at fast MOS / fast resistors / 110 C; shutdown current at fast MOS /
 | `layout/core_groups.py`, `place_v2.py`, `route_v2.py` | Transistor groups, placement, wiring (with DRC and LVS) |
 | `layout/lvs/`, `layout/pex/` | LVS reports; parasitic extraction (C / RC) and EM/IR check |
 | `layout/README.md` | Final layout: floorplan, screenshots, verification and post-layout results |
-| `layout_v1/` | First (v1) layout, kept for reference: GDS (188.3 x 146.9 um), LVS, PEX, EM/IR and its own copy of the generator |
-| `layout_v1/README.md` | First layout and its post-layout results |
 
 ## 9. Reproducing the Results
 
@@ -191,9 +177,6 @@ cd ../../simulations
 python3 run_sims.py --pex rc       # post-layout spec tests -> results_v2_pex_rc/
 python3 stability.py --pex rc      # post-layout loop gain
 ```
-
-The first layout is in `layout_v1/` (steps in [`layout_v1/README.md`](layout_v1/README.md);
-add `--layout v1` to the simulation commands).
 
 Testbenches can also be opened and simulated individually in xschem
 (`cd simulations && xschem tb_line_reg.sch`). Schematics reference only files
