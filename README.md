@@ -133,21 +133,22 @@ All specs pass in every corner, before and after layout.
 
 | Path | Contents |
 |---|---|
-| `xschem/ldo.sch`, `ldo.sym` | LDO IP block schematic and symbol |
-| `xschem/ldo_levelshift.sch`, `.sym` | 3.3V-to-`VIN` level shifter for `EN` |
+| `gds/slot_18.gds` | **Deliverable**: Chipalooza slot 18, top cell `slot_18` (1274.27 x 412.71 um) |
+| `xschem/` | `ldo.sch` / `.sym` (LDO), `ldo_levelshift.sch` / `.sym` (3.3V-to-`VIN` shifter for `EN`) |
+| `netlist/schematic/` | Exported netlists: `ldo.spice`, `slot_18.spice` |
 | `simulations/tb_*.sch` | One xschem testbench per test in the test plan |
-| `simulations/run_sims.py` | Runs all testbenches, plots results, checks against spec |
-| `simulations/results/` | Result plots and summary table (schematic) |
-| `simulations/stability.py` | Loop-gain / phase-margin sweep |
-| `simulations/results_v2_pex_c/`, `results_v2_pex_rc/` | Post-layout results, final (v2) layout, extracted C / RC netlists |
-| `simulations/results_pex_c/`, `results_pex_rc/` | Post-layout results, first (v1) layout, extracted C / RC netlists |
-| `simulations/README.md` | Schematic simulation results |
-| `netlist/schematic/ldo.spice` | Exported schematic netlist |
-| `layout/` | **Final (v2) layout**: `ldo_v2.gds` (184.1 x 121.4 um) and the scripts that build it |
-| `layout/build_layout.py`, `gl_devices.py`, `gl/`, `mag/` | Device generator (gLayout transistors + magic resistors / MIM cap) and the device cells |
-| `layout/core_groups.py`, `place_v2.py`, `route_v2.py` | Transistor groups, placement, wiring (with DRC and LVS) |
-| `layout/lvs/`, `layout/pex/` | LVS reports; parasitic extraction (C / RC) and EM/IR check |
-| `layout/README.md` | Final layout: floorplan, screenshots, verification and post-layout results |
+| `simulations/run_sims.py`, `stability.py` | Spec tests + corners; loop gain / phase margin |
+| `simulations/monte_carlo.py`, `psrr_study.py` | Mismatch Monte Carlo (200 runs); PSRR with chip-level supply |
+| `simulations/results/` | Schematic results |
+| `simulations/results_v2_pex_c/`, `_rc/`, `_rc_mc/`, `_rc_psrr/` | Post-layout results (C / RC extraction, Monte Carlo, PSRR study) |
+| `simulations/results_pex_c/`, `results_pex_rc/` | Post-layout results of the first (v1) layout, superseded |
+| `layout/ldo_v2.gds` | LDO block (191.8 x 121.4 um) |
+| `layout/build_layout.py`, `gl_devices.py`, `gl/`, `mag/` | Device generator (gLayout transistors, magic resistors / MIM cap) and device cells |
+| `layout/core_groups.py`, `place_v2.py`, `route_v2.py` | Transistor groups, placement, wiring (runs DRC and LVS) |
+| `layout/decap_fill.py`, `redundant_vias.py` | Decap in the block's free space; second via cuts |
+| `layout/slot18.py`, `harness_slot_pins.json` | Places the block in slot 18 and wires it to the harness pins |
+| `layout/lvs/`, `layout/pex/` | DRC / LVS reports; parasitic extraction and EM/IR check |
+| `layout/README.md` | Layout: floorplan, screenshots, verification |
 
 ## 9. Reproducing the Results
 
@@ -170,6 +171,7 @@ the steps are in [`layout/README.md`](layout/README.md#7-reproduce). In short:
 ```sh
 cd layout
 python3 route_v2.py                # wiring, DRC, LVS -> ldo_v2.gds
+python3 slot18.py                  # slot 18 -> ../gds/slot_18.gds (DRC, LVS)
 cd pex
 magic -dnull -noconsole -rcfile $PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc pex.tcl
 python3 emir_check.py              # EM / IR
@@ -184,25 +186,10 @@ in this repository or in the PDK via `$PDK_ROOT`.
 
 ## 10. Open Items
 
-- **Harness integration.** The slot number is not assigned yet. The pin positions
-  of all 18 slots are already extracted
-  ([`layout/harness_slot_pins.json`](layout/harness_slot_pins.json)), and the
-  v2 block's VIN / VSS rails run edge to edge so they can join the harness supply
-  from either side. Once a slot is assigned, the block goes into the
-  `slot<N>_wrapper` template (1274.3 x 412.7 um), is delivered as
-  `gds/slot_<N>.gds` with top cell `slot_<N>`, and DRC/LVS are re-run on the
-  wrapped cell.
-- **Fill exclusion.** The harness adds dummy metal and poly fill over the whole
-  chip. The input pair, `Cc` and `R1`/`R2` still need fill-exclusion marker
-  layers so the fill does not disturb their matching or capacitance.
-- **Quiescent-current margin.** 87 uA against the 100 uA limit at the fast-resistor /
-  110 C corner (~13% margin, schematic and final layout alike); the bias currents
-  are set by poly resistors from `VIN`.
-- **Large output capacitance.** With 2 pF on `VOUT` the worst-case phase margin
-  is 64 deg. With 50 pF it drops to 26 deg at no load (worst corner); at the
-  typical corner it is above 45 deg only from about 0.1 mA of load. Loads with
-  large decoupling capacitors need a minimum load current, or adaptive biasing
-  of the error amplifier.
-- **Fast load steps.** The 0 - 10 mA load step in 1 us gives -249 / +343 mV on
-  the final layout. This is not specified; loads with fast (ns) current edges
-  need their own decoupling.
+| Item | Status |
+|---|---|
+| Harness integration | Done: slot 18, `gds/slot_18.gds`; DRC (KLayout + magic) and LVS clean; integrated into the harness locally |
+| Fill exclusion | Open: no fill-blocking markers over the input pair, `Cc`, `R1`/`R2` yet |
+| Quiescent current | 87 uA worst corner vs 100 uA limit (13% margin) |
+| Large `VOUT` capacitance | 50 pF: phase margin 26° at no load (worst corner); needs a minimum load |
+| Fast load steps | 0→10 mA in 1 us: −249 / +343 mV; ns edges need external decoupling |
