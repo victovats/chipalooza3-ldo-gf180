@@ -277,4 +277,16 @@ X304 s18_an[0] ldo/m1_704_5258# vss_5v0 vss_5v0 nfet_05v0 ad=1.5p pd=6.2u as=1.5
 X305 ldo/VIN_BIAS ldo/IREF vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=0.19428m
 X306 vdd_5v0 ldo/FB s18_an[0] vss_5v0 nfet_05v0 ad=0.18974n pd=0.9822m as=6p ps=23.6u w=5u l=0.6u
 X307 ldo/EAOUT s18_an[1] cap_mim_2f0_m4m5_noshield c_width=27.35u c_length=54.5u
+X308 vss_3v3 dig_out[9] rm3 r_width=0.295u r_length=5u
+X309 vss_3v3 dig_out[4] rm3 r_width=0.295u r_length=5u
+X310 vss_3v3 dig_out[5] rm3 r_width=0.295u r_length=5u
+X311 vss_3v3 dig_out[11] rm3 r_width=0.29u r_length=5u
+X312 vss_3v3 dig_out[2] rm3 r_width=0.29u r_length=5u
+X313 vss_3v3 dig_out[8] rm3 r_width=0.295u r_length=5u
+X314 vss_3v3 dig_out[3] rm3 r_width=0.295u r_length=5u
+X315 vss_3v3 dig_out[0] rm3 r_width=0.29u r_length=5u
+X316 vss_3v3 dig_out[7] rm3 r_width=0.295u r_length=5u
+X317 vss_3v3 dig_out[10] rm3 r_width=0.295u r_length=5u
+X318 vss_3v3 dig_out[1] rm3 r_width=0.295u r_length=5u
+X319 vss_3v3 dig_out[6] rm3 r_width=0.295u r_length=5u
 .ends

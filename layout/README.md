@@ -80,6 +80,20 @@ the harness's `slot18_wrapper` box.
 
 ![slot 18](doc/slot18_overview.png)
 
+**Unused digital outputs.** `dig_out[0..11]` are not used. Left floating they could sit
+mid-rail and draw current in the harness multiplexer, which would spoil a 3.3 V supply
+current measurement, so each is tied to `vss_3v3` right at the pins through its own metal3
+resistor (`rm3`, 5 µm, about 1.6 Ω). The resistor keeps the pins separate nets for LVS.
+
+![dig_out tie-off](doc/slot18_dig_out_tie.png)
+
+**Chip art** ([chip_art.py](chip_art.py)): a halftone of the designer's dog
+([cut-out](art/dog_cutout.png)) and "VN" on metal5, floating, in the free space above the
+channel. Metal5 looks bright under a microscope, so bigger squares are lighter fur. Fill
+is blocked on metal3–5 over the art so it stays visible.
+
+![chip art](doc/chip_art_preview.png)
+
 ## 5. Extraction and EM / IR
 
 [pex/pex.tcl](pex/pex.tcl) writes C-only and full RC netlists, simulated with the same

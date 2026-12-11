@@ -31,6 +31,10 @@ Floorplan (slot coordinates, um):
     MSLOT5.1); VSS on a metal5 bus along the bottom edge, teeth up to the block's VSS
     rail, joined to vss_5v0 by a metal4 strap left of the VIN bar (VIN and VSS do not
     run on top of each other).
+  * Unused dig_out[0..11] (3.3 V outputs) tied to vss_3v3 next to their pins, each
+    through its own metal3 resistor (rm3), so they cannot float mid-rail.
+  * Chip art (chip_art.py): the dog and "VN" on metal5 above the channel, floating,
+    with metal3/4/5 fill blocks over it.
   * Outline: FIXED_BBOX = (0, 0) - (SX, SY), so slot_18's bounding box equals the
     harness's slot18_wrapper.
   * No decap at slot level (the LDO block has its own, MCDEC, in its free space).
@@ -46,6 +50,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import build_layout as bl  # noqa: E402
 import report_summary  # noqa: E402
+import chip_art  # noqa: E402
 from route_v2 import DRC_DECK, DENSITY, Painter  # noqa: E402
 
 TOP = "slot_18"
@@ -123,6 +128,7 @@ VIN_STRAP = (13.6, 16.3)
 LOWER = dict(x0=BRE + 16.9, y0=5.0, nx=26, ny=3)    # right of the block, below the channel
 UPPER = dict(x0=14.0, y0=214.0, nx=31, ny=4)   # above the channel
 CH_LO, CH_HI = 165.0, 212.0                    # signal channel (metal4 VSS plane)
+PIN_TAB, PIN_TAB_X0 = 28.0, 1267.5          # power-pin tabs: length along the pin, left end
 FIELD_X1 = 1262.0                              # right end of the VIN sheet / decap fields
 VIN_SHEET_Y = (145.575, 352.985)               # bottom = the block's VIN rail, top = vdd_5v0 pin
 VSS_BOT = (2.0, 25.0)
@@ -168,8 +174,8 @@ def gen_device():
 
 
 def paint_tcl(P):
-    t = []
-    for layer in ["metal1", "metal2", "metal3", "metal4", "metal5", "via1", "via2", "via3", "via4"]:
+    t = ["tech unlock obsm3", "tech unlock obsm4", "tech unlock obsm5"]   # fill-block types are locked in the tech file
+    for layer in ["metal1", "metal2", "obsm3", "metal3", "rm3", "obsm4", "metal4", "obsm5", "metal5", "via1", "via2", "via3", "via4"]:
         for r in P.L.paint.get(layer, []):
             t += [f"box values {r[0]} {r[1]} {r[2]} {r[3]}", f"paint {layer}"]
     return t
@@ -232,9 +238,10 @@ def route():
         x += 23.0
     P.rect("metal5", FIELD_X1 - 48.0, VSS_TOP[0], FIELD_X1, VSS_TOP[1])
     vss = PIN["vss_5v0"]["box"]
-    P.rect("metal5", FIELD_X1 - 1.0, vss[1], SX - 0.02, vss[3])
+    yc = (vss[1] + vss[3]) / 2                                       # <= 30 um along the pin (MSLOT5.1,
+    P.rect("metal5", FIELD_X1 - 1.0, yc - PIN_TAB / 2, SX - 0.02, yc + PIN_TAB / 2)   # see VIN below)
     # metal4 strap: bottom bus -> (channel plane) -> top bus / vss_5v0. It runs LEFT of the
-    # VIN bar (FIELD_X1 - 16 .. FIELD_X1, metal5) so VSS and VIN only cross where unavoidable
+    # VIN bar (right edge, metal5) so VSS and VIN only cross where unavoidable
     # (the two VIN stripes from the block), instead of running stacked up the right edge.
     xs0, xs1 = FIELD_X1 - 44.0, FIELD_X1 - 24.0
     P.rect("metal4", xs0, VSS_BOT[0] + 0.5, xs1, VSS_TOP[1] - 0.5)
@@ -244,7 +251,7 @@ def route():
     # ---- VIN: the metal5 sheet from the block's VIN rail up to the vdd_5v0 pin
     # the block's VIN rail extended to the right edge, a second 28 um stripe BELOW it (in
     # the empty lower area, not over the channel's metal4 VSS plane, so VIN and VSS only
-    # cross where unavoidable), 10 um bars between them, and a 16 um bar up to vdd_5v0
+    # cross where unavoidable), 10 um bars between them, and a bar up to vdd_5v0
     (r0, r1) = VIN_STRIPES[0]
     s0, s1 = r0 - 2.6 - 28.0, r0 - 2.6
     P.rect("metal5", bx(BLK["vin"][0]) - 0.9, r0, FIELD_X1, r1)
@@ -252,8 +259,14 @@ def route():
     for x in range(int(BRE) + 40, int(FIELD_X1) - 40, 100):
         P.rect("metal5", x, s0, x + 10.0, r1)
     vdd = PIN["vdd_5v0"]["box"]
-    P.rect("metal5", FIELD_X1 - 16.0, s0, FIELD_X1, vdd[3])       # with the pin strip: 28 um (< 30, MSLOT5.1)
-    P.rect("metal5", FIELD_X1 - 1.0, vdd[1], SX - 0.02, vdd[3])
+    # VIN bar joining the stripes, kept 3.9 um back from the pin, and ONE tab to the pin.
+    # The harness's metal5 behind the pin (in its power switch) reaches some way into the
+    # switch, so every power connection may touch its pin along <= 30 um (here 28):
+    # otherwise our metal + theirs makes a > 30 x 30 um metal5 sheet (MSLOT5.1), which slot-level
+    # DRC cannot see.
+    P.rect("metal5", FIELD_X1 - 3.0, s0, PIN_TAB_X0 + 0.5, vdd[3])
+    yc = (vdd[1] + vdd[3]) / 2
+    P.rect("metal5", PIN_TAB_X0, yc - PIN_TAB / 2, SX - 0.02, yc + PIN_TAB / 2)
 
     # ---- channel: VSS metal4 plane (+ over the block top and the riser lane)
     P.rect("metal4", 3.0, CH_LO, 1268.0, CH_HI)
@@ -302,7 +315,41 @@ def route():
     P.v("metal3", 6.0, Y_FB, an0[1] + 2.0, w=0.5)
     P.rect("metal3", an0[0], an0[1] + 1.0, 8.0, an0[3] - 1.0)
 
+    tie_dig_out(P)
+    # ---- chip art (metal5, floating): the dog + "VN" above the channel, see chip_art.py
+    rects, blk = chip_art.art()
+    for k in (3, 4, 5):                                             # fill blocks (42/5, 46/5, 81/5): no
+        P.rect(f"obsm{k}", *blk)                                    # fill squares in or under the picture
+    for r in rects:
+        P.rect("metal5", *r)
     return P, pins
+
+
+# unused 3.3 V digital outputs dig_out[0..11] are tied to vss_3v3 (organizer request: a floating
+# output can sit mid-rail and draw crowbar current in the harness multiplexer, which would show up
+# in the 3.3 V supply current). Each pin goes through its own metal3 resistor (rm3: metal3 under the
+# 110/13 marker, about 1.6 ohm) so LVS keeps the 12 pins and vss_3v3 as separate nets.
+TIE_X = (1263.0, 1264.0)               # metal3 bar joining the 12 tracks
+TIE_RES = (1265.5, 1270.5)             # resistor section of each track (5 um long)
+TIE_PAD = (1269.2, 120.0, 1272.4, 136.0)   # metal3 -> metal4 -> metal5 stack, inside the vss_3v3 pin
+
+
+def dig_outs():
+    return [PIN[f"dig_out[{i}]"]["box"] for i in range(12)]
+
+
+def tie_dig_out(P):
+    outs = dig_outs()
+    for b in outs:                                                  # pin -> resistor -> bar, pin width
+        P.rect("metal3", TIE_X[0], b[1], b[0], b[3])
+        P.rect("rm3", TIE_RES[0], b[1], TIE_RES[1], b[3])
+    P.rect("metal3", TIE_X[0], TIE_PAD[1], TIE_X[1], outs[-1][3])   # bar down to the via stack
+    P.rect("metal3", TIE_X[0], TIE_PAD[1], TIE_PAD[2], TIE_PAD[3])
+    x0, y0, x1, y1 = TIE_PAD
+    P.rect("metal4", x0, y0, x1, y1)
+    P.rect("metal5", x0, y0, SX - 0.02, y1)                         # joins the vss_3v3 pin (metal5)
+    P.rect("via3", x0 + 0.3, y0 + 0.3, x1 - 0.3, y1 - 0.3)
+    P.rect("via4", x0 + 0.3, y0 + 0.3, x1 - 0.3, y1 - 0.3)
 
 
 def write(P, pins):
@@ -340,7 +387,12 @@ def schematic():
     order = m.group(1).split()
     conn = [CONNECT[p] for p in order]
     lines = [f"* {TOP}: Chipalooza #3 slot 18 = the LDO block wired to the harness pins (generated by layout/slot18.py)",
-             "", f".subckt {TOP} {' '.join(ports)}", f"xldo {' '.join(conn)} ldo", ".ends", ""]
+             "", f".subckt {TOP} {' '.join(ports)}", f"xldo {' '.join(conn)} ldo"]
+    lines += ["* unused dig_out[0..11] tied to vss_3v3, each through its own metal3 resistor"]
+    for i, b in enumerate(dig_outs()):
+        w, l = round(b[3] - b[1], 3), round(TIE_RES[1] - TIE_RES[0], 3)
+        lines += [f"xrtie{i} dig_out[{i}] vss_3v3 rm3 r_width={w}e-6 r_length={l}e-6"]
+    lines += [".ends", ""]
     SCH_OUT.write_text("\n".join(lines) + "\n" + ldo)
 
 
